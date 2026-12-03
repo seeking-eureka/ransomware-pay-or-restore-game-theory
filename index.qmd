@@ -1,6 +1,6 @@
 ---
 title: "When Is a Ransom Worth Paying?"
-subtitle: "A Game-Theory Guide for the Board: Summary"
+subtitle: "A Game-Theory Exercise for the Board: Summary"
 author: Patrick Lefler
 date: November 19, 2026
 ---
@@ -32,13 +32,13 @@ eta_b <- P$reputation$eta_base
 > "If we're hit, should we pay, and how do we decide before it happens?"
 :::
 
-This site works through that question for a 500-person fintech software firm, the same firm as our Defender–Attacker study. A ransomware crew has encrypted the firm's production platform and copied its client data. The firm must choose between paying the crew's demand and restoring from backups. We model that choice as a bargaining game in which the crew does not know how badly we need to pay, and learns from what we do.
+This site works through that question for a 500-person fintech software firm, the same firm as our Defender–Attacker study. A ransomware group (the attacker) has encrypted the firm's production platform and copied its client data. The firm must choose between paying the attacker's demand and restoring from backups. We model that choice as a bargaining game in which the attacker does not know how badly we need to pay, and learns from what we do.
 
 The answer, in three sentences:
 
 1. Every firm has a **walk-away point**: the largest ransom worth paying, after allowing for a decryptor that may fail, sanctions exposure, the costs of paying, and the leak risk that remains either way.
 2. That point is set by **how long it takes to restore**; the size of the demand only tests it. Each day cut from restore time lowers it by about `r fmt_m(wa$slope, 2)`.
-3. Resilience therefore does two jobs: it lowers the cost of an outage, and it makes a "we don't pay" policy **credible**, so crews that learn over repeated incidents attack less often.
+3. Resilience therefore does two jobs: it lowers the cost of an outage, and it makes a "we don't pay" policy **credible**, so attackers that learn over repeated incidents strike less often.
 
 ```{r}
 #| label: fig-hero
@@ -64,7 +64,7 @@ decision_map(wa$boundaries, 0.8) +
 ```
 
 ::: {.reader-note}
-**How to read the plot.** Restore time runs across the bottom and the crew's demand runs up the side. Each line is our walk-away point at one level of backup credibility. A demand below the line is worth paying; a demand above it is not. The shaded areas show the pay (amber) and don't-pay (blue) regions for our own backups. The black dot is our firm today: a 10-day restore and a `r fmt_m(D_BASE)` demand.
+**How to read the plot.** Restore time runs across the bottom and the attacker's demand runs up the side. Each line is our walk-away point at one level of backup credibility. A demand below the line is worth paying; a demand above it is not. The shaded areas show the pay (amber) and don't-pay (blue) regions for our own backups. The black dot is our firm today: a 10-day restore and a `r fmt_m(D_BASE)` demand.
 
 **What the plot tells you.** Restore time sets where the line sits; the demand only decides which side of it we fall. At the most likely values our firm sits just above its line, with a walk-away point of `r fmt_m(wa$R_base, 2)`. Allowing for uncertainty in every input, paying a `r fmt_m(D_BASE)` demand on day one is cheaper in `r fmt_pct(mc$summary$p_pay_at_base_demand)` of simulated incidents: with today's restore times, this firm is often a rational payer. Weak backups raise the line to `r fmt_m(R_of("Base, weak backups"), 2)` at a 10-day restore.
 :::
@@ -75,7 +75,7 @@ decision_map(wa$boundaries, 0.8) +
 
 **Paying is a poor first move.** The decryptor may fail, decryption itself takes days, the stolen data may leak anyway, a sanctions link can surface after payment, and regulators must be told either way. At the most likely values, paying a `r fmt_m(D_BASE)` demand on day one costs `r fmt_m(wa$C_pay, 2)` in expectation, against `r fmt_m(wa$C_refuse, 2)` for restoring: within about `r fmt_pct(abs(wa$C_pay / wa$C_refuse - 1))` of each other, so the answer depends on the inputs. Restoring first and paying only if backups fail costs `r fmt_m(wa$C_staged, 2)`, less than either.
 
-**A credible refusal means fewer attacks, and credibility requires resilience.** Crews learn from what we do, and a crew that expects less attacks less often. Over 10 years at a `r fmt_pct(P$reputation$p0_base)` annual attack rate, never paying costs our firm `r fmt_m(cost_of("typical", "never"))` against `r fmt_m(cost_of("typical", "rational"))` for paying case by case. The test comes at the first incident, when a fragile firm with a 21-day restore would save `r fmt_m(fr$in_moment_saving)` by paying. In the model, the extra attacks that one payment invites cost it more (present value `r fmt_m(pv_of(eta_b, "fragile", "deviate_once"))` against `r fmt_m(pv_of(eta_b, "fragile", "never"))`), so the policy holds, but only if crews favor firms that have paid before. Without that, paying once is cheaper, and only resilience removes the temptation.
+**A credible refusal means fewer attacks, and credibility requires resilience.** Attackers learn from what we do, and an attacker that expects less strikes less often. Over 10 years at a `r fmt_pct(P$reputation$p0_base)` annual attack rate, never paying costs our firm `r fmt_m(cost_of("typical", "never"))` against `r fmt_m(cost_of("typical", "rational"))` for paying case by case. The test comes at the first incident, when a fragile firm with a 21-day restore would save `r fmt_m(fr$in_moment_saving)` by paying. In the model, the extra attacks that one payment invites cost it more (present value `r fmt_m(pv_of(eta_b, "fragile", "deviate_once"))` against `r fmt_m(pv_of(eta_b, "fragile", "never"))`), so the policy holds, but only if attackers favor firms that have paid before. Without that, paying once is cheaper, and only resilience removes the temptation.
 
 ## Decide before it happens
 
@@ -106,5 +106,5 @@ tibble::tribble(
 :::
 
 ::: {.side-note}
-**Related work.** This study pairs with a related study of the same firm: the [Defender–Attacker study](https://patrick-lefler.com/defender-attacker-game-theory/) shows how a crew chooses which asset to attack. Outage cost here is set at `r fmt_m(BASE$c)` per day for this study alone.
+**Related work.** This study pairs with a related study of the same firm: the [Defender–Attacker study](https://patrick-lefler.com/defender-attacker-game-theory/) shows how an attacker chooses which asset to target. Outage cost here is set at `r fmt_m(BASE$c)` per day for this study alone.
 :::

@@ -1,6 +1,6 @@
 # When Is a Ransom Worth Paying? A Game-Theory Guide for the Board
 
-A 500-person fintech firm (the same firm as the Defender–Attacker study) is hit by ransomware: its platform is encrypted and client data copied. Should it pay or restore from backups, and how should the board decide before it happens? The site derives the firm's **walk-away point** (the largest ransom worth paying), shows that restore time drives it far more than the size of the demand, and simulates a 10-year repeated game in which the crew learns from each payment or refusal.
+A 500-person fintech firm (the same firm as the Defender–Attacker study) is hit by ransomware: its platform is encrypted and client data copied. Should it pay or restore from backups, and how should the board decide before it happens? The site derives the firm's **walk-away point** (the largest ransom worth paying), shows that restore time drives it far more than the size of the demand, and simulates a 10-year repeated game in which the attacker learns from each payment or refusal.
 
 All values are synthetic and illustrative. Not legal, investment or security advice.
 
@@ -16,7 +16,7 @@ Medium rQuarto project (5 rendered pages: Summary, The Game, Map & Reputation, G
 | Share of simulated incidents in which paying $2.5M on day one is cheaper | 64% |
 | Walk-away point at input means; without the leak benefit of paying | $3.77M; $1.66M |
 | Share of walk-away variation explained by expected outage time | 69% (pay decision: 39% vs 15% for the demand at demand log-sd 0.6; the demand leads at log-sd 1.0 and above) |
-| Crew's opening demand | $2.53M |
+| Attacker's opening demand | $2.53M |
 | 10-year cost at a 15% attack rate, our firm: pay when worth it vs never pay | $15.6M vs $13.2M |
 | Credibility test, fragile firm, present value at 8%: pay once then never vs never pay | $16.2M vs $14.0M at η = 1 (credible); $13.5M vs $16.7M at η = 0 (not credible) |
 | Break-even targeting response (η) for never pay: our firm / fragile firm | 0.24 / 0.59 |
@@ -48,7 +48,7 @@ To view the site locally, run `quarto preview`. The sliders need a web server, s
 | `R/01_utils.R` | Closed-form costs and walk-away point, samplers, formatters |
 | `R/20_walkaway.R` | Reference cases, decision-map boundaries, two-paths components |
 | `R/30_mc_drivers.R` | 200,000-draw Monte Carlo; first-order variance shares on 5 seeds |
-| `R/31_bargaining.R` | Crew belief grid, best demand, Bayesian update, memoised belief tree |
+| `R/31_bargaining.R` | Attacker belief grid, best demand, Bayesian update, memoised belief tree |
 | `R/32_reputation.R` | 10-year repeated game over the attack-rate grid; η sweep |
 | `R/35_sensitivity.R` | One-at-a-time swings; market-calibration run |
 | `R/80_diagnostics.R` | Ten diagnostics (`diagnostics.rds`) |
@@ -65,7 +65,7 @@ To view the site locally, run `quarto preview`. The sliders need a web server, s
 - **Code visibility.** Code is shown folded (house default), not hidden.
 - **Diagnostic 1 (closed form vs simulation).** The outline's rule, gap within 0.5% of (1+sκ)(R* − D) = −$0.125M, is below Monte Carlo noise at any feasible draw count. The check instead requires each path's simulated mean cost to be within 0.5% of its closed form (2 million event draws, common random numbers), and the gap to be within 3 standard errors.
 - **Diagnostic 5 (attack-rate grid).** Replaced the "≈ 10 × p₀ within 10%" rule, which the outline's own prototype numbers fail: year-1 attack probability equals p₀; never-pay attacks ≤ 10 × p₀ (plus 3 standard errors); cost and attacks rise with p₀.
-- **Firm's per-incident walk-away point.** R*_t = R* × exp(0.4 z), matching the crew's incident-noise model; a firm with R* ≤ 0 never pays. Paying saves (1+sκ)(R*_t − D) against the refusal cost.
+- **Firm's per-incident walk-away point.** R*_t = R* × exp(0.4 z), matching the attacker's incident-noise model; a firm with R* ≤ 0 never pays. Paying saves (1+sκ)(R*_t − D) against the refusal cost.
 - **Market calibration.** The base restore-time triangle (3, 10, 30) has a median of 13.6 days, not 10. The market row rescales it so the median is 5 days (range 1.1–11.1), with b ~ Beta(9, 1).
 - **Policy label.** "Rational" is shown as "Pay when worth it" for board readers. The "typical" profile is shown as "Our firm" (internal key `typical` unchanged).
 - **Static fallbacks.** Shown inside `<noscript>`, not `.content-hidden`. In HTML output, `.content-hidden` would hide them from non-JS readers too.

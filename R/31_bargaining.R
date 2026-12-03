@@ -1,8 +1,8 @@
-# The crew's belief about the firm's typical walk-away point, its posted demand, and the
+# The attacker's belief about the firm's typical walk-away point, its posted demand, and the
 # Bayesian update after the firm pays or refuses.
 # Belief: discrete grid over g = log(Rbar) with weights w. Incident noise: log R*_t = g + eps.
 
-crew_prior <- function(bp = P$bargaining) {
+attacker_prior <- function(bp = P$bargaining) {
   mu <- log(bp$prior_median)
   g <- seq(mu - bp$grid_sd_span * bp$prior_sdlog, mu + bp$grid_sd_span * bp$prior_sdlog,
            length.out = bp$grid_n)
@@ -17,7 +17,7 @@ accept_lik <- function(belief, D, sd_inc = P$bargaining$incident_sdlog) {
 
 p_accept <- function(belief, D) sum(belief$w * accept_lik(belief, D))
 
-# Demand that maximizes the crew's expected take D * P(pay)
+# Demand that maximizes the attacker's expected take D * P(pay)
 best_demand <- function(belief) {
   ld <- seq(log(0.02), log(200), length.out = 1500)
   take <- purrr::map_dbl(ld, \(x) exp(x) * p_accept(belief, exp(x)))
@@ -39,7 +39,7 @@ update_belief <- function(belief, D, paid) {
 make_belief_tree <- function() {
   env <- new.env()
   env[[".root"]] <- local({
-    b <- crew_prior()
+    b <- attacker_prior()
     c(list(belief = b), best_demand(b))
   })
   get_node <- function(h) {
