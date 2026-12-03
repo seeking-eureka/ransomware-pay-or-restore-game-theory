@@ -22,9 +22,9 @@ tp_tot <- wa$two_paths |> summarise(total = sum(cost), .by = path)
 
 ## The setup
 
-A ransomware crew has encrypted the production platform of a 500-person fintech software firm and copied its client data. The crew posts a single demand. The firm can pay the demand, refuse and restore from backups, or combine the two: start restoring at once and pay only if the backups fail. The firm is a privately held company licensed by New York's Department of Financial Services (NYDFS), and several of its clients are listed companies.
+A ransomware group (the attacker) has encrypted the production platform of a 500-person fintech software firm and copied its client data. The attacker posts a single demand. The firm can pay the demand, refuse and restore from backups, or combine the two: start restoring at once and pay only if the backups fail. The firm is a privately held company licensed by New York's Department of Financial Services (NYDFS), and several of its clients are listed companies.
 
-Each side knows different things. The firm knows its own restore time and how much it trusts its backups. The crew doesn't; it can only guess from what it has seen of firms like ours. The crew wants the largest payment it can get, and the firm wants the cheaper path.
+Each side knows different things. The firm knows its own restore time and how much it trusts its backups. The attacker doesn't; it can only guess from what it has seen of firms like ours. The attacker wants the largest payment it can get, and the firm wants the cheaper path.
 
 The data theft is treated separately from the encryption, because paying does not reliably buy silence. Coveware puts it bluntly: "threat actors' promises to delete stolen data cannot be verified" ([Coveware, October 2026](https://coveware.com/2026/10/the-silent-ransom-group-leak-shows-why-paying-for-silence-fails/)). Whichever path we choose, some chance of a public leak remains.
 
@@ -121,11 +121,11 @@ $$R^* = \frac{c\,[\,q\,(E[T]-T_d) - d_{pay}\,] + (p_{np}-p_p)\,K_{leak} - K_{pay
 The demand $D$ does not appear in $R^*$; it only decides which side of the line we fall on. $R^*$ rises in a straight line with restore time, with slope $c\,q\,b/(1+s\kappa)$. If $R^* \le 0$, paying is never worth it.
 :::
 
-## What the crew knows
+## What the attacker knows
 
-The crew doesn't know our walk-away point, so it sets its demand from what it believes about firms like ours, mainly how long they take to restore. It picks the demand that maximizes its expected take: a higher demand earns more when paid but is refused more often. With the belief used here, its opening demand is `r fmt_m(rep$opening, 2)`. We set the crew's starting belief as a firm assumption at the high end of published figures: the median demand across all victims was $1.32M ([Sophos, State of Ransomware 2025](https://assets.sophos.com/X24WTUEQ/at/9brgj5n44hqvgsp5f5bqcps/sophos-state-of-ransomware-2025.pdf)), and Coveware's median payment in Q3 2026 was $400K ([Coveware, October 2026](https://coveware.com/2026/10/the-silent-ransom-group-leak-shows-why-paying-for-silence-fails/)).
+The attacker doesn't know our walk-away point, so it sets its demand from what it believes about firms like ours, mainly how long they take to restore. It picks the demand that maximizes its expected take: a higher demand earns more when paid but is refused more often. With the belief used here, its opening demand is `r fmt_m(rep$opening, 2)`. We set the attacker's starting belief as a firm assumption at the high end of published figures: the median demand across all victims was $1.32M ([Sophos, State of Ransomware 2025](https://assets.sophos.com/X24WTUEQ/at/9brgj5n44hqvgsp5f5bqcps/sophos-state-of-ransomware-2025.pdf)), and Coveware's median payment in Q3 2026 was $400K ([Coveware, October 2026](https://coveware.com/2026/10/the-silent-ransom-group-leak-shows-why-paying-for-silence-fails/)).
 
-The demand reflects what the crew believes about our restore time, not what our data is worth. Visible resilience lowers the opening number.
+The demand reflects what the attacker believes about our restore time, not what our data is worth. Visible resilience lowers the opening number.
 
 ## What moves the decision
 

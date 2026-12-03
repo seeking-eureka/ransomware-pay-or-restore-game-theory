@@ -173,7 +173,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#the-decision-map" id="toc-the-decision-map" class="nav-link active" data-scroll-target="#the-decision-map">The decision map</a></li>
-  <li><a href="#what-each-choice-teaches-the-crew" id="toc-what-each-choice-teaches-the-crew" class="nav-link" data-scroll-target="#what-each-choice-teaches-the-crew">What each choice teaches the crew</a></li>
+  <li><a href="#what-each-choice-teaches-the-attacker" id="toc-what-each-choice-teaches-the-attacker" class="nav-link" data-scroll-target="#what-each-choice-teaches-the-attacker">What each choice teaches the attacker</a></li>
   <li><a href="#ten-years-of-cost" id="toc-ten-years-of-cost" class="nav-link" data-scroll-target="#ten-years-of-cost">Ten years of cost</a></li>
   <li><a href="#why-the-policy-must-be-credible" id="toc-why-the-policy-must-be-credible" class="nav-link" data-scroll-target="#why-the-policy-must-be-credible">Why the policy must be credible</a></li>
   <li><a href="#the-assumption-everything-rests-on" id="toc-the-assumption-everything-rests-on" class="nav-link" data-scroll-target="#the-assumption-everything-rests-on">The assumption everything rests on</a></li>
@@ -186,7 +186,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Decision Map &amp; Reputation</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
-<p class="subtitle lead">Where the pay line sits, and what each choice teaches the crew</p>
+<p class="subtitle lead">Where the pay line sits, and what each choice teaches the attacker</p>
 </div>
 
 
@@ -206,7 +206,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>All money is in $M and all values are illustrative.</em></p>
 <section id="the-decision-map" class="level2">
 <h2 class="anchored" data-anchor-id="the-decision-map">The decision map</h2>
-<p>The map below puts the board’s two unknowns on one picture: how long a restore would take (across) and what the crew demands (up). Below the line, paying is cheaper than restoring; above it, we should refuse. Move the slider to see how much the line depends on trust in our backups. The map describes the day-one choice, before any restore has been tried.</p>
+<p>The map below puts the board’s two unknowns on one picture: how long a restore would take (across) and what the attacker demands (up). Below the line, paying is cheaper than restoring; above it, we should refuse. Move the slider to see how much the line depends on trust in our backups. The map describes the day-one choice, before any restore has been tried.</p>
 <div class="cell hidden">
 <details class="code-fold hidden">
 <summary>Display code</summary>
@@ -349,13 +349,13 @@ Figure&nbsp;1: Decision map at the selected backup credibility. Amber: paying is
 </div>
 </noscript>
 <div class="reader-note">
-<p><strong>How to read the plot.</strong> Restore time runs across the bottom and the crew’s demand runs up the side. The solid line is our walk-away point: the most it would be worth paying at each restore time. In the amber area below it, paying is cheaper; in the blue area above it, restoring is cheaper. The dashed gray line keeps the base case in view while you move the slider, and the black dot marks our firm today.</p>
+<p><strong>How to read the plot.</strong> Restore time runs across the bottom and the attacker’s demand runs up the side. The solid line is our walk-away point: the most it would be worth paying at each restore time. In the amber area below it, paying is cheaper; in the blue area above it, restoring is cheaper. The dashed gray line keeps the base case in view while you move the slider, and the black dot marks our firm today.</p>
 <p><strong>What the plot tells you.</strong> At the most likely input values, our firm’s dot sits just above its line: a $2.5M demand against a $2.39M walk-away point, a gap well inside the model’s uncertainty. Weaker backups push the line up and turn more demands into rational payments. Stronger backups and faster restores pull it down. Below about 2.3 days of restore time at base credibility, no demand is worth paying.</p>
 </div>
 </section>
-<section id="what-each-choice-teaches-the-crew" class="level2">
-<h2 class="anchored" data-anchor-id="what-each-choice-teaches-the-crew">What each choice teaches the crew</h2>
-<p>Each incident is also a lesson for the crew. A crew that is paid concludes we value our systems more than it guessed, and asks for more next time. A crew that is refused lowers its estimate, and its next demand falls. We simulate a 10-year horizon in which the crew learns from every incident and favors targets that have paid before. For a firm that never pays, lower demands are not the benefit; the benefit is that a crew expecting less attacks less often.</p>
+<section id="what-each-choice-teaches-the-attacker" class="level2">
+<h2 class="anchored" data-anchor-id="what-each-choice-teaches-the-attacker">What each choice teaches the attacker</h2>
+<p>Each incident is also a lesson for the attacker. Once paid, it concludes we value our systems more than it guessed, and asks for more next time. Once refused, it lowers its estimate, and its next demand falls. We simulate a 10-year horizon in which the attacker learns from every incident and favors targets that have paid before. For a firm that never pays, lower demands are not the benefit; the benefit is that an attacker expecting less strikes less often.</p>
 <p>We compare two policies. <strong>Pay when worth it</strong> means paying whenever, in that incident, the demand is below our walk-away point. <strong>Never pay</strong> means refusing every time, committed in advance.</p>
 <div class="cell">
 <details class="code-fold">
@@ -377,7 +377,7 @@ Figure&nbsp;1: Decision map at the selected backup credibility. Amber: paying is
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> POLICY_COLS, <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
 <span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"solid"</span>, <span class="st">"solid"</span>, <span class="st">"22"</span>), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
 <span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="st">"Attack number"</span>, <span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">5.6</span>)) <span class="sc">+</span></span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="st">"Crew's demand"</span>, <span class="at">labels =</span> \(x) <span class="fu">paste0</span>(<span class="st">"$"</span>, x, <span class="st">"M"</span>), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>)) <span class="sc">+</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="st">"Attacker's demand"</span>, <span class="at">labels =</span> \(x) <span class="fu">paste0</span>(<span class="st">"$"</span>, x, <span class="st">"M"</span>), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>)) <span class="sc">+</span></span>
 <span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Refusing pulls the next demand down; paying pushes it up"</span>,</span>
 <span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Average demand at each successive attack ($M)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
@@ -385,18 +385,18 @@ Figure&nbsp;1: Decision map at the selected backup credibility. Amber: paying is
 <div id="fig-demand-path" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three lines over attacks one to four. Never pay falls steadily. Our firm, paying when worth it, stays roughly flat. The fragile firm, paying when worth it, rises with each attack.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-demand-path-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="map-reputation_files/figure-html/fig-demand-path-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Average demand the crew posts at each successive attack, by firm and policy, at a 15% annual attack rate."><img src="map-reputation_files/figure-html/fig-demand-path-1.png" class="img-fluid figure-img" alt="Three lines over attacks one to four. Never pay falls steadily. Our firm, paying when worth it, stays roughly flat. The fragile firm, paying when worth it, rises with each attack." width="960"></a>
+<a href="map-reputation_files/figure-html/fig-demand-path-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Average demand the attacker posts at each successive attack, by firm and policy, at a 15% annual attack rate."><img src="map-reputation_files/figure-html/fig-demand-path-1.png" class="img-fluid figure-img" alt="Three lines over attacks one to four. Never pay falls steadily. Our firm, paying when worth it, stays roughly flat. The fragile firm, paying when worth it, rises with each attack." width="960"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-demand-path-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Average demand the crew posts at each successive attack, by firm and policy, at a 15% annual attack rate.
+Figure&nbsp;2: Average demand the attacker posts at each successive attack, by firm and policy, at a 15% annual attack rate.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <div class="reader-note">
-<p><strong>How to read the plot.</strong> Each line follows the crew’s demand from the first attack to the fourth. The blue line is a firm that never pays; because the crew learns only from refusals, its path is the same for any firm. The orange lines are firms that pay when the demand is below their walk-away point: dashed for our firm, solid for the fragile one. Points are averages over the simulated paths that reach each attack.</p>
-<p><strong>What the plot tells you.</strong> Refusal teaches the crew that we are a poor prospect: its demand falls from $2.53M to $0.87M by the third attack. The fragile firm, which pays almost every time, sees demands climb to $4.59M by the fourth. In one survey, 78% of payers were attacked again and 63% of those were asked for more, though it does not compare payers with non-payers (<a href="https://www.infosecurity-magazine.com/news/orgs-repeat-ransomware-paying/">Infosecurity Magazine, February 2024</a>).</p>
+<p><strong>How to read the plot.</strong> Each line follows the attacker’s demand from the first attack to the fourth. The blue line is a firm that never pays; because the attacker learns only from refusals, its path is the same for any firm. The orange lines are firms that pay when the demand is below their walk-away point: dashed for our firm, solid for the fragile one. Points are averages over the simulated paths that reach each attack.</p>
+<p><strong>What the plot tells you.</strong> Refusal teaches the attacker that we are a poor prospect: its demand falls from $2.53M to $0.87M by the third attack. The fragile firm, which pays almost every time, sees demands climb to $4.59M by the fourth. In one survey, 78% of payers were attacked again and 63% of those were asked for more, though it does not compare payers with non-payers (<a href="https://www.infosecurity-magazine.com/news/orgs-repeat-ransomware-paying/">Infosecurity Magazine, February 2024</a>).</p>
 </div>
 </section>
 <section id="ten-years-of-cost" class="level2">
@@ -561,8 +561,8 @@ Figure&nbsp;3: Expected 10-year cost by firm profile and policy at the selected 
 </section>
 <section id="why-the-policy-must-be-credible" class="level2">
 <h2 class="anchored" data-anchor-id="why-the-policy-must-be-credible">Why the policy must be credible</h2>
-<p>A no-pay policy is only worth what the crew believes about it, and a policy breaks under pressure when breaking it pays. In the moment, a fragile firm facing the first $2.53M demand saves about $4.8M by paying, because its walk-away point is $6.87M.</p>
-<p>To test whether that temptation should win, we compare never paying with paying once, at the first incident, and never again. Costs are in present value at a 8% discount rate, so the saving on the day counts in full and later attacks count for less. For the fragile firm, paying once costs $16.2M over 10 years against $14.0M for never paying: the extra attacks it invites outweigh the saving, so the policy is credible, by a margin of $2.2M. For our firm the margin is $1.3M. If crews ignore past payments, the result reverses: paying once saves the fragile firm $3.2M, and the policy is not credible.</p>
+<p>A no-pay policy is only worth what the attacker believes about it, and a policy breaks under pressure when breaking it pays. In the moment, a fragile firm facing the first $2.53M demand saves about $4.8M by paying, because its walk-away point is $6.87M.</p>
+<p>To test whether that temptation should win, we compare never paying with paying once, at the first incident, and never again. Costs are in present value at a 8% discount rate, so the saving on the day counts in full and later attacks count for less. For the fragile firm, paying once costs $16.2M over 10 years against $14.0M for never paying: the extra attacks it invites outweigh the saving, so the policy is credible, by a margin of $2.2M. For our firm the margin is $1.3M. If attackers ignore past payments, the result reverses: paying once saves the fragile firm $3.2M, and the policy is not credible.</p>
 <p>A resilient firm faces no such test. Its walk-away point is −$0.67M, so refusing is also its cheapest move on the day. Its policy is believed because it never has to be enforced against its own interest. Resilience is what turns a stated policy into a believed one.</p>
 </section>
 <section id="the-assumption-everything-rests-on" class="level2">
@@ -596,27 +596,27 @@ Figure&nbsp;3: Expected 10-year cost by firm profile and policy at the selected 
 <div id="tbl-eta" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that have paid before, at a 15% annual attack rate.
+Table&nbsp;1: Expected 10-year cost ($M) by how strongly attackers favor firms that have paid before, at a 15% annual attack rate.
 </figcaption>
 <div aria-describedby="tbl-eta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="tvchwtaayd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#tvchwtaayd table {
+<div id="qfnnmhnwiw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#qfnnmhnwiw table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#tvchwtaayd thead, #tvchwtaayd tbody, #tvchwtaayd tfoot, #tvchwtaayd tr, #tvchwtaayd td, #tvchwtaayd th {
+#qfnnmhnwiw thead, #qfnnmhnwiw tbody, #qfnnmhnwiw tfoot, #qfnnmhnwiw tr, #qfnnmhnwiw td, #qfnnmhnwiw th {
   border-style: none;
 }
 
-#tvchwtaayd p {
+#qfnnmhnwiw p {
   margin: 0;
   padding: 0;
 }
 
-#tvchwtaayd .gt_table {
+#qfnnmhnwiw .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -642,12 +642,12 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   border-left-color: #D3D3D3;
 }
 
-#tvchwtaayd .gt_caption {
+#qfnnmhnwiw .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#tvchwtaayd .gt_title {
+#qfnnmhnwiw .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -659,7 +659,7 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   border-bottom-width: 0;
 }
 
-#tvchwtaayd .gt_subtitle {
+#qfnnmhnwiw .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -671,7 +671,7 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   border-top-width: 0;
 }
 
-#tvchwtaayd .gt_heading {
+#qfnnmhnwiw .gt_heading {
   background-color: #FFFFFF;
   text-align: left;
   border-bottom-color: #FFFFFF;
@@ -683,13 +683,13 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   border-right-color: #D3D3D3;
 }
 
-#tvchwtaayd .gt_bottom_border {
+#qfnnmhnwiw .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#tvchwtaayd .gt_col_headings {
+#qfnnmhnwiw .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -704,7 +704,7 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   border-right-color: #D3D3D3;
 }
 
-#tvchwtaayd .gt_col_heading {
+#qfnnmhnwiw .gt_col_heading {
   color: #333333;
   background-color: #F2F2F2;
   font-size: 100%;
@@ -724,7 +724,7 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   overflow-x: hidden;
 }
 
-#tvchwtaayd .gt_column_spanner_outer {
+#qfnnmhnwiw .gt_column_spanner_outer {
   color: #333333;
   background-color: #F2F2F2;
   font-size: 100%;
@@ -736,15 +736,15 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   padding-right: 4px;
 }
 
-#tvchwtaayd .gt_column_spanner_outer:first-child {
+#qfnnmhnwiw .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#tvchwtaayd .gt_column_spanner_outer:last-child {
+#qfnnmhnwiw .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#tvchwtaayd .gt_column_spanner {
+#qfnnmhnwiw .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -756,11 +756,11 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   width: 100%;
 }
 
-#tvchwtaayd .gt_spanner_row {
+#qfnnmhnwiw .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#tvchwtaayd .gt_group_heading {
+#qfnnmhnwiw .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -786,7 +786,7 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   text-align: left;
 }
 
-#tvchwtaayd .gt_empty_group_heading {
+#qfnnmhnwiw .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -801,15 +801,15 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   vertical-align: middle;
 }
 
-#tvchwtaayd .gt_from_md > :first-child {
+#qfnnmhnwiw .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#tvchwtaayd .gt_from_md > :last-child {
+#qfnnmhnwiw .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#tvchwtaayd .gt_row {
+#qfnnmhnwiw .gt_row {
   padding-top: 5px;
   padding-bottom: 5px;
   padding-left: 5px;
@@ -828,7 +828,7 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   overflow-x: hidden;
 }
 
-#tvchwtaayd .gt_stub {
+#qfnnmhnwiw .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -841,7 +841,7 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   padding-right: 5px;
 }
 
-#tvchwtaayd .gt_stub_row_group {
+#qfnnmhnwiw .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -855,15 +855,15 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   vertical-align: top;
 }
 
-#tvchwtaayd .gt_row_group_first td {
+#qfnnmhnwiw .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#tvchwtaayd .gt_row_group_first th {
+#qfnnmhnwiw .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#tvchwtaayd .gt_summary_row {
+#qfnnmhnwiw .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -873,16 +873,16 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   padding-right: 5px;
 }
 
-#tvchwtaayd .gt_first_summary_row {
+#qfnnmhnwiw .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#tvchwtaayd .gt_first_summary_row.thick {
+#qfnnmhnwiw .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#tvchwtaayd .gt_last_summary_row {
+#qfnnmhnwiw .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -892,7 +892,7 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   border-bottom-color: #D3D3D3;
 }
 
-#tvchwtaayd .gt_grand_summary_row {
+#qfnnmhnwiw .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -902,7 +902,7 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   padding-right: 5px;
 }
 
-#tvchwtaayd .gt_first_grand_summary_row {
+#qfnnmhnwiw .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -912,7 +912,7 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   border-top-color: #D3D3D3;
 }
 
-#tvchwtaayd .gt_last_grand_summary_row_top {
+#qfnnmhnwiw .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -922,11 +922,11 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   border-bottom-color: #D3D3D3;
 }
 
-#tvchwtaayd .gt_striped {
+#qfnnmhnwiw .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#tvchwtaayd .gt_table_body {
+#qfnnmhnwiw .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -935,7 +935,7 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   border-bottom-color: #D3D3D3;
 }
 
-#tvchwtaayd .gt_footnotes {
+#qfnnmhnwiw .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -949,7 +949,7 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   border-right-color: #D3D3D3;
 }
 
-#tvchwtaayd .gt_footnote {
+#qfnnmhnwiw .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -958,7 +958,7 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   padding-right: 5px;
 }
 
-#tvchwtaayd .gt_sourcenotes {
+#qfnnmhnwiw .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -972,7 +972,7 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   border-right-color: #D3D3D3;
 }
 
-#tvchwtaayd .gt_sourcenote {
+#qfnnmhnwiw .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -980,72 +980,72 @@ Table&nbsp;1: Expected 10-year cost ($M) by how strongly crews favor firms that 
   padding-right: 5px;
 }
 
-#tvchwtaayd .gt_left {
+#qfnnmhnwiw .gt_left {
   text-align: left;
 }
 
-#tvchwtaayd .gt_center {
+#qfnnmhnwiw .gt_center {
   text-align: center;
 }
 
-#tvchwtaayd .gt_right {
+#qfnnmhnwiw .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#tvchwtaayd .gt_font_normal {
+#qfnnmhnwiw .gt_font_normal {
   font-weight: normal;
 }
 
-#tvchwtaayd .gt_font_bold {
+#qfnnmhnwiw .gt_font_bold {
   font-weight: bold;
 }
 
-#tvchwtaayd .gt_font_italic {
+#qfnnmhnwiw .gt_font_italic {
   font-style: italic;
 }
 
-#tvchwtaayd .gt_super {
+#qfnnmhnwiw .gt_super {
   font-size: 65%;
 }
 
-#tvchwtaayd .gt_footnote_marks {
+#qfnnmhnwiw .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#tvchwtaayd .gt_asterisk {
+#qfnnmhnwiw .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#tvchwtaayd .gt_indent_1 {
+#qfnnmhnwiw .gt_indent_1 {
   text-indent: 5px;
 }
 
-#tvchwtaayd .gt_indent_2 {
+#qfnnmhnwiw .gt_indent_2 {
   text-indent: 10px;
 }
 
-#tvchwtaayd .gt_indent_3 {
+#qfnnmhnwiw .gt_indent_3 {
   text-indent: 15px;
 }
 
-#tvchwtaayd .gt_indent_4 {
+#qfnnmhnwiw .gt_indent_4 {
   text-indent: 20px;
 }
 
-#tvchwtaayd .gt_indent_5 {
+#qfnnmhnwiw .gt_indent_5 {
   text-indent: 25px;
 }
 
-#tvchwtaayd .katex-display {
+#qfnnmhnwiw .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#tvchwtaayd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#qfnnmhnwiw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1114,8 +1114,8 @@ Fragile firm
 </div>
 </div>
 <div class="reader-note">
-<p><strong>How to read the table.</strong> Each row sets how strongly crews favor firms that have paid before. Zero means they don’t care; one means a firm whose expected payout is twice as high is attacked twice as often. Each cell is the expected 10-year cost for one firm and policy, in $M. The cheaper policy in each row and firm is in bold.</p>
-<p><strong>What the table tells you.</strong> With no targeting response, paying when worth it is always cheaper, because it is the best choice in each incident by construction. Never paying wins once crews favor known payers: above about 0.24 for our firm and 0.59 for the fragile firm. The whole reputation benefit rests on this one behavioral assumption. If crews ignore past payments, the case for never paying must rest on other grounds, such as sanctions risk.</p>
+<p><strong>How to read the table.</strong> Each row sets how strongly attackers favor firms that have paid before. Zero means they don’t care; one means a firm whose expected payout is twice as high is attacked twice as often. Each cell is the expected 10-year cost for one firm and policy, in $M. The cheaper policy in each row and firm is in bold.</p>
+<p><strong>What the table tells you.</strong> With no targeting response, paying when worth it is always cheaper, because it is the best choice in each incident by construction. Never paying wins once attackers favor known payers: above about 0.24 for our firm and 0.59 for the fragile firm. The whole reputation benefit rests on this one behavioral assumption. If attackers ignore past payments, the case for never paying must rest on other grounds, such as sanctions risk.</p>
 </div>
 <p>The case for a no-pay reputation rests on attackers favoring known payers. Industry surveys show that many payers are attacked again, but they do not report how often non-payers are, so the strength of this effect is unmeasured. It is the model’s most important assumption.</p>
 
@@ -1601,7 +1601,7 @@ window._ojs.runtime.interpretFromScriptTags();
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Decision Map &amp; Reputation"</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Where the pay line sits, and what each choice teaches the crew"</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Where the pay line sits, and what each choice teaches the attacker"</span></span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup}</span></span>
@@ -1634,7 +1634,7 @@ window._ojs.runtime.interpretFromScriptTags();
 <span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a><span class="fu">## The decision map</span></span>
 <span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>The map below puts the board's two unknowns on one picture: how long a restore would take (across) and what the crew demands (up). Below the line, paying is cheaper than restoring; above it, we should refuse. Move the slider to see how much the line depends on trust in our backups. The map describes the day-one choice, before any restore has been tried.</span>
+<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>The map below puts the board's two unknowns on one picture: how long a restore would take (across) and what the attacker demands (up). Below the line, paying is cheaper than restoring; above it, we should refuse. Move the slider to see how much the line depends on trust in our backups. The map describes the day-one choice, before any restore has been tried.</span>
 <span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a><span class="in">```{ojs}</span></span>
 <span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a><span class="co">//| echo: false</span></span>
@@ -1710,20 +1710,20 @@ window._ojs.runtime.interpretFromScriptTags();
 <span id="cb13-121"><a href="#cb13-121" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb13-122"><a href="#cb13-122" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-123"><a href="#cb13-123" aria-hidden="true" tabindex="-1"></a>::: {.reader-note}</span>
-<span id="cb13-124"><a href="#cb13-124" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Restore time runs across the bottom and the crew's demand runs up the side. The solid line is our walk-away point: the most it would be worth paying at each restore time. In the amber area below it, paying is cheaper; in the blue area above it, restoring is cheaper. The dashed gray line keeps the base case in view while you move the slider, and the black dot marks our firm today.</span>
+<span id="cb13-124"><a href="#cb13-124" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Restore time runs across the bottom and the attacker's demand runs up the side. The solid line is our walk-away point: the most it would be worth paying at each restore time. In the amber area below it, paying is cheaper; in the blue area above it, restoring is cheaper. The dashed gray line keeps the base case in view while you move the slider, and the black dot marks our firm today.</span>
 <span id="cb13-125"><a href="#cb13-125" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-126"><a href="#cb13-126" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** At the most likely input values, our firm's dot sits just above its line: a <span class="in">`r fmt_m(D_BASE)`</span> demand against a <span class="in">`r fmt_m(wa$R_base, 2)`</span> walk-away point, a gap well inside the model's uncertainty. Weaker backups push the line up and turn more demands into rational payments. Stronger backups and faster restores pull it down. Below about <span class="in">`r fmt_num(wa$T0, 1)`</span> days of restore time at base credibility, no demand is worth paying.</span>
 <span id="cb13-127"><a href="#cb13-127" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb13-128"><a href="#cb13-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-129"><a href="#cb13-129" aria-hidden="true" tabindex="-1"></a><span class="fu">## What each choice teaches the crew</span></span>
+<span id="cb13-129"><a href="#cb13-129" aria-hidden="true" tabindex="-1"></a><span class="fu">## What each choice teaches the attacker</span></span>
 <span id="cb13-130"><a href="#cb13-130" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-131"><a href="#cb13-131" aria-hidden="true" tabindex="-1"></a>Each incident is also a lesson for the crew. A crew that is paid concludes we value our systems more than it guessed, and asks for more next time. A crew that is refused lowers its estimate, and its next demand falls. We simulate a 10-year horizon in which the crew learns from every incident and favors targets that have paid before. For a firm that never pays, lower demands are not the benefit; the benefit is that a crew expecting less attacks less often.</span>
+<span id="cb13-131"><a href="#cb13-131" aria-hidden="true" tabindex="-1"></a>Each incident is also a lesson for the attacker. Once paid, it concludes we value our systems more than it guessed, and asks for more next time. Once refused, it lowers its estimate, and its next demand falls. We simulate a 10-year horizon in which the attacker learns from every incident and favors targets that have paid before. For a firm that never pays, lower demands are not the benefit; the benefit is that an attacker expecting less strikes less often.</span>
 <span id="cb13-132"><a href="#cb13-132" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-133"><a href="#cb13-133" aria-hidden="true" tabindex="-1"></a>We compare two policies. **Pay when worth it** means paying whenever, in that incident, the demand is below our walk-away point. **Never pay** means refusing every time, committed in advance.</span>
 <span id="cb13-134"><a href="#cb13-134" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-137"><a href="#cb13-137" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb13-138"><a href="#cb13-138" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-demand-path</span></span>
-<span id="cb13-139"><a href="#cb13-139" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Average demand the crew posts at each successive attack, by firm and policy, at a 15% annual attack rate."</span></span>
+<span id="cb13-139"><a href="#cb13-139" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Average demand the attacker posts at each successive attack, by firm and policy, at a 15% annual attack rate."</span></span>
 <span id="cb13-140"><a href="#cb13-140" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Three lines over attacks one to four. Never pay falls steadily. Our firm, paying when worth it, stays roughly flat. The fragile firm, paying when worth it, rises with each attack."</span></span>
 <span id="cb13-141"><a href="#cb13-141" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4.6</span></span>
 <span id="cb13-142"><a href="#cb13-142" aria-hidden="true" tabindex="-1"></a>base_grid <span class="ot">&lt;-</span> <span class="fu">at_p0</span>(p0b)</span>
@@ -1743,15 +1743,15 @@ window._ojs.runtime.interpretFromScriptTags();
 <span id="cb13-156"><a href="#cb13-156" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> POLICY_COLS, <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
 <span id="cb13-157"><a href="#cb13-157" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"solid"</span>, <span class="st">"solid"</span>, <span class="st">"22"</span>), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
 <span id="cb13-158"><a href="#cb13-158" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="st">"Attack number"</span>, <span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">5.6</span>)) <span class="sc">+</span></span>
-<span id="cb13-159"><a href="#cb13-159" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="st">"Crew's demand"</span>, <span class="at">labels =</span> \(x) <span class="fu">paste0</span>(<span class="st">"$"</span>, x, <span class="st">"M"</span>), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>)) <span class="sc">+</span></span>
+<span id="cb13-159"><a href="#cb13-159" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="st">"Attacker's demand"</span>, <span class="at">labels =</span> \(x) <span class="fu">paste0</span>(<span class="st">"$"</span>, x, <span class="st">"M"</span>), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>)) <span class="sc">+</span></span>
 <span id="cb13-160"><a href="#cb13-160" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Refusing pulls the next demand down; paying pushes it up"</span>,</span>
 <span id="cb13-161"><a href="#cb13-161" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Average demand at each successive attack ($M)"</span>)</span>
 <span id="cb13-162"><a href="#cb13-162" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb13-163"><a href="#cb13-163" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-164"><a href="#cb13-164" aria-hidden="true" tabindex="-1"></a>::: {.reader-note}</span>
-<span id="cb13-165"><a href="#cb13-165" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Each line follows the crew's demand from the first attack to the fourth. The blue line is a firm that never pays; because the crew learns only from refusals, its path is the same for any firm. The orange lines are firms that pay when the demand is below their walk-away point: dashed for our firm, solid for the fragile one. Points are averages over the simulated paths that reach each attack.</span>
+<span id="cb13-165"><a href="#cb13-165" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Each line follows the attacker's demand from the first attack to the fourth. The blue line is a firm that never pays; because the attacker learns only from refusals, its path is the same for any firm. The orange lines are firms that pay when the demand is below their walk-away point: dashed for our firm, solid for the fragile one. Points are averages over the simulated paths that reach each attack.</span>
 <span id="cb13-166"><a href="#cb13-166" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-167"><a href="#cb13-167" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** Refusal teaches the crew that we are a poor prospect: its demand falls from <span class="in">`r fmt_m(rep$demand_seqs$R[1], 2)`</span> to <span class="in">`r fmt_m(rep$demand_seqs$R[3], 2)`</span> by the third attack. The fragile firm, which pays almost every time, sees demands climb to <span class="in">`r fmt_m(base_grid$demand_4[base_grid$firm == "fragile" &amp; base_grid$policy == "rational"], 2)`</span> by the fourth. In one survey, 78% of payers were attacked again and 63% of those were asked for more, though it does not compare payers with non-payers (<span class="co">[</span><span class="ot">Infosecurity Magazine, February 2024</span><span class="co">](https://www.infosecurity-magazine.com/news/orgs-repeat-ransomware-paying/)</span>).</span>
+<span id="cb13-167"><a href="#cb13-167" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** Refusal teaches the attacker that we are a poor prospect: its demand falls from <span class="in">`r fmt_m(rep$demand_seqs$R[1], 2)`</span> to <span class="in">`r fmt_m(rep$demand_seqs$R[3], 2)`</span> by the third attack. The fragile firm, which pays almost every time, sees demands climb to <span class="in">`r fmt_m(base_grid$demand_4[base_grid$firm == "fragile" &amp; base_grid$policy == "rational"], 2)`</span> by the fourth. In one survey, 78% of payers were attacked again and 63% of those were asked for more, though it does not compare payers with non-payers (<span class="co">[</span><span class="ot">Infosecurity Magazine, February 2024</span><span class="co">](https://www.infosecurity-magazine.com/news/orgs-repeat-ransomware-paying/)</span>).</span>
 <span id="cb13-168"><a href="#cb13-168" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb13-169"><a href="#cb13-169" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-170"><a href="#cb13-170" aria-hidden="true" tabindex="-1"></a><span class="fu">## Ten years of cost</span></span>
@@ -1850,9 +1850,9 @@ window._ojs.runtime.interpretFromScriptTags();
 <span id="cb13-275"><a href="#cb13-275" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-276"><a href="#cb13-276" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why the policy must be credible</span></span>
 <span id="cb13-277"><a href="#cb13-277" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-278"><a href="#cb13-278" aria-hidden="true" tabindex="-1"></a>A no-pay policy is only worth what the crew believes about it, and a policy breaks under pressure when breaking it pays. In the moment, a fragile firm facing the first <span class="in">`r fmt_m(rep$opening, 2)`</span> demand saves about <span class="in">`r fmt_m(fr$in_moment_saving)`</span> by paying, because its walk-away point is <span class="in">`r fmt_m(fr$R_star, 2)`</span>.</span>
+<span id="cb13-278"><a href="#cb13-278" aria-hidden="true" tabindex="-1"></a>A no-pay policy is only worth what the attacker believes about it, and a policy breaks under pressure when breaking it pays. In the moment, a fragile firm facing the first <span class="in">`r fmt_m(rep$opening, 2)`</span> demand saves about <span class="in">`r fmt_m(fr$in_moment_saving)`</span> by paying, because its walk-away point is <span class="in">`r fmt_m(fr$R_star, 2)`</span>.</span>
 <span id="cb13-279"><a href="#cb13-279" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-280"><a href="#cb13-280" aria-hidden="true" tabindex="-1"></a>To test whether that temptation should win, we compare never paying with paying once, at the first incident, and never again. Costs are in present value at a <span class="in">`r fmt_pct(P$reputation$discount_rate)`</span> discount rate, so the saving on the day counts in full and later attacks count for less. For the fragile firm, paying once costs <span class="in">`r fmt_m(pv_of(eta_b, "fragile", "deviate_once"))`</span> over 10 years against <span class="in">`r fmt_m(pv_of(eta_b, "fragile", "never"))`</span> for never paying: the extra attacks it invites outweigh the saving, so the policy is credible, by a margin of <span class="in">`r fmt_m(pv_of(eta_b, "fragile", "deviate_once") - pv_of(eta_b, "fragile", "never"))`</span>. For our firm the margin is <span class="in">`r fmt_m(pv_of(eta_b, "typical", "deviate_once") - pv_of(eta_b, "typical", "never"))`</span>. If crews ignore past payments, the result reverses: paying once saves the fragile firm <span class="in">`r fmt_m(pv_of(0, "fragile", "never") - pv_of(0, "fragile", "deviate_once"))`</span>, and the policy is not credible.</span>
+<span id="cb13-280"><a href="#cb13-280" aria-hidden="true" tabindex="-1"></a>To test whether that temptation should win, we compare never paying with paying once, at the first incident, and never again. Costs are in present value at a <span class="in">`r fmt_pct(P$reputation$discount_rate)`</span> discount rate, so the saving on the day counts in full and later attacks count for less. For the fragile firm, paying once costs <span class="in">`r fmt_m(pv_of(eta_b, "fragile", "deviate_once"))`</span> over 10 years against <span class="in">`r fmt_m(pv_of(eta_b, "fragile", "never"))`</span> for never paying: the extra attacks it invites outweigh the saving, so the policy is credible, by a margin of <span class="in">`r fmt_m(pv_of(eta_b, "fragile", "deviate_once") - pv_of(eta_b, "fragile", "never"))`</span>. For our firm the margin is <span class="in">`r fmt_m(pv_of(eta_b, "typical", "deviate_once") - pv_of(eta_b, "typical", "never"))`</span>. If attackers ignore past payments, the result reverses: paying once saves the fragile firm <span class="in">`r fmt_m(pv_of(0, "fragile", "never") - pv_of(0, "fragile", "deviate_once"))`</span>, and the policy is not credible.</span>
 <span id="cb13-281"><a href="#cb13-281" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-282"><a href="#cb13-282" aria-hidden="true" tabindex="-1"></a>A resilient firm faces no such test. Its walk-away point is <span class="in">`r fmt_m(prof$R_star[prof$profile == "resilient"], 2)`</span>, so refusing is also its cheapest move on the day. Its policy is believed because it never has to be enforced against its own interest. Resilience is what turns a stated policy into a believed one.</span>
 <span id="cb13-283"><a href="#cb13-283" aria-hidden="true" tabindex="-1"></a></span>
@@ -1860,7 +1860,7 @@ window._ojs.runtime.interpretFromScriptTags();
 <span id="cb13-285"><a href="#cb13-285" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-288"><a href="#cb13-288" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb13-289"><a href="#cb13-289" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-eta</span></span>
-<span id="cb13-290"><a href="#cb13-290" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Expected 10-year cost ($M) by how strongly crews favor firms that have paid before, at a 15% annual attack rate."</span></span>
+<span id="cb13-290"><a href="#cb13-290" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Expected 10-year cost ($M) by how strongly attackers favor firms that have paid before, at a 15% annual attack rate."</span></span>
 <span id="cb13-291"><a href="#cb13-291" aria-hidden="true" tabindex="-1"></a>rep<span class="sc">$</span>eta <span class="sc">|&gt;</span></span>
 <span id="cb13-292"><a href="#cb13-292" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(eta <span class="sc">%in%</span> <span class="fu">unlist</span>(P<span class="sc">$</span>reputation<span class="sc">$</span>eta_table)) <span class="sc">|&gt;</span></span>
 <span id="cb13-293"><a href="#cb13-293" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(eta, firm, policy, cost_10y) <span class="sc">|&gt;</span></span>
@@ -1886,9 +1886,9 @@ window._ojs.runtime.interpretFromScriptTags();
 <span id="cb13-313"><a href="#cb13-313" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb13-314"><a href="#cb13-314" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-315"><a href="#cb13-315" aria-hidden="true" tabindex="-1"></a>::: {.reader-note}</span>
-<span id="cb13-316"><a href="#cb13-316" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row sets how strongly crews favor firms that have paid before. Zero means they don't care; one means a firm whose expected payout is twice as high is attacked twice as often. Each cell is the expected 10-year cost for one firm and policy, in $M. The cheaper policy in each row and firm is in bold.</span>
+<span id="cb13-316"><a href="#cb13-316" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row sets how strongly attackers favor firms that have paid before. Zero means they don't care; one means a firm whose expected payout is twice as high is attacked twice as often. Each cell is the expected 10-year cost for one firm and policy, in $M. The cheaper policy in each row and firm is in bold.</span>
 <span id="cb13-317"><a href="#cb13-317" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-318"><a href="#cb13-318" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** With no targeting response, paying when worth it is always cheaper, because it is the best choice in each incident by construction. Never paying wins once crews favor known payers: above about <span class="in">`r fmt_num(be_of("typical"), 2)`</span> for our firm and <span class="in">`r fmt_num(be_of("fragile"), 2)`</span> for the fragile firm. The whole reputation benefit rests on this one behavioral assumption. If crews ignore past payments, the case for never paying must rest on other grounds, such as sanctions risk.</span>
+<span id="cb13-318"><a href="#cb13-318" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** With no targeting response, paying when worth it is always cheaper, because it is the best choice in each incident by construction. Never paying wins once attackers favor known payers: above about <span class="in">`r fmt_num(be_of("typical"), 2)`</span> for our firm and <span class="in">`r fmt_num(be_of("fragile"), 2)`</span> for the fragile firm. The whole reputation benefit rests on this one behavioral assumption. If attackers ignore past payments, the case for never paying must rest on other grounds, such as sanctions risk.</span>
 <span id="cb13-319"><a href="#cb13-319" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb13-320"><a href="#cb13-320" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-321"><a href="#cb13-321" aria-hidden="true" tabindex="-1"></a>The case for a no-pay reputation rests on attackers favoring known payers. Industry surveys show that many payers are attacked again, but they do not report how often non-payers are, so the strength of this effect is unmeasured. It is the model's most important assumption.</span>

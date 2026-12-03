@@ -3,7 +3,7 @@ c,c,"Outage cost per day (revenue, client SLA credits, overtime, churn)",$M/day,
 T_r,T<sub>r</sub>,Restore time from backups,days,Sophos State of Ransomware 2025,https://assets.sophos.com/X24WTUEQ/at/9brgj5n44hqvgsp5f5bqcps/sophos-state-of-ransomware-2025.pdf
 b,b,Backup credibility: probability that backups restore cleanly,probability,Firm assumption,
 T_fail,T<sub>fail</sub>,Rebuild time if backups fail,days,Firm assumption,
-q,q,Probability the crew's decryptor works,probability,Firm assumption,
+q,q,Probability the attacker's decryptor works,probability,Firm assumption,
 T_d,T<sub>d</sub>,Time to decrypt and validate after payment,days,Firm assumption,
 d_pay,d<sub>pay</sub>,"Payment delay (sanctions diligence, obtaining crypto, negotiation)",days,Firm assumption,
 s,s,Probability of a sanctions nexus,probability,OFAC advisory (2021),https://ofac.treasury.gov/media/912981/download

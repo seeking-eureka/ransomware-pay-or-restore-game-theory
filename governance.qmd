@@ -40,7 +40,7 @@ values <- c(
   eta = sprintf("%g (tested %g to %g)", P$reputation$eta_base, min(ETA_FINE), max(ETA_FINE)),
   p0 = sprintf("%s a year (%s to %s on the slider)", fmt_pct(P$reputation$p0_base), fmt_pct(min(P0_GRID)), fmt_pct(max(P0_GRID))),
   posted = "One take-it-or-leave-it demand per incident",
-  crew = sprintf("One crew over %d years", P$reputation$years)
+  attacker = sprintf("One attacker over %d years", P$reputation$years)
 )
 readr::read_csv(file.path(PROJECT_ROOT, "data", "assumptions_register.csv"), show_col_types = FALSE) |>
   mutate(value = values[param]) |>
@@ -77,7 +77,7 @@ sens$oat |>
 ::: {.reader-note}
 **How to read the table.** Each row moves one input from a low value to a high value: the points below which 10% and 90% of its range fall. Everything else stays at base. The next two columns give the walk-away point at each end, and the swing is the gap between them. Rows are sorted with the biggest swing at the top.
 
-**What the table tells you.** Restore time moves the walk-away point by `r fmt_m(sens$oat$swing[1], 2)`, more than any other input, followed by backup credibility at `r fmt_m(sens$oat$swing[sens$oat$input == "b"], 2)`. Better information on both, for example from a full restore test, is the most valuable input the board can buy. `r oat3$label`, which the crew's tooling sets, is the third-largest swing: even after paying, the platform stays down for about `r BASE$d_pay + BASE$T_d` days at base.
+**What the table tells you.** Restore time moves the walk-away point by `r fmt_m(sens$oat$swing[1], 2)`, more than any other input, followed by backup credibility at `r fmt_m(sens$oat$swing[sens$oat$input == "b"], 2)`. Better information on both, for example from a full restore test, is the most valuable input the board can buy. `r oat3$label`, which the attacker's tooling sets, is the third-largest swing: even after paying, the platform stays down for about `r BASE$d_pay + BASE$T_d` days at base.
 :::
 
 ```{r}
@@ -128,12 +128,12 @@ sbs |>
 ## Limitations
 
 - **Synthetic firm.** Every cost and probability is illustrative; a real decision needs the firm's own outage cost, restore-test results and leak exposure.
-- **Posted demand.** The crew names one price. Negotiated discounts exist, so treating the demand as final overstates the cost of paying.
+- **Posted demand.** The attacker names one price. Negotiated discounts exist, so treating the demand as final overstates the cost of paying.
 - **No cyber insurance.** Insurance would cover part of the outage and possibly the ransom, which shifts the walk-away point.
-- **One crew.** The model has a single crew that learns from our history. Several crews, or crews that share intelligence, would change how fast reputation builds.
+- **One attacker.** The model has a single attacker that learns from our history. Several attackers, or attackers that share intelligence, would change how fast reputation builds.
 - **Leak cost is fixed.** It does not depend on the number or sensitivity of the records taken.
-- **The targeting response is uncertain.** The reputation result holds only if crews favor known payers: above about `r fmt_num(be_of("typical"), 2)` for our firm and `r fmt_num(be_of("fragile"), 2)` for the fragile firm; see the [Decision Map & Reputation](map-reputation.qmd#the-assumption-everything-rests-on) page.
-- **The crew learns about our walk-away point, not our policy.** A firm that never pays looks like one with a low walk-away point, so its demand keeps falling instead of the crew moving on.
+- **The targeting response is uncertain.** The reputation result holds only if attackers favor known payers: above about `r fmt_num(be_of("typical"), 2)` for our firm and `r fmt_num(be_of("fragile"), 2)` for the fragile firm; see the [Decision Map & Reputation](map-reputation.qmd#the-assumption-everything-rests-on) page.
+- **The attacker learns about our walk-away point, not our policy.** A firm that never pays looks like one with a low walk-away point, so its demand keeps falling instead of the attacker moving on.
 - **The staged path needs time.** Restoring first and paying only if backups fail assumes the firm can negotiate while restoring; leak deadlines or rising demands can remove that option.
 - **Sanctions are a cost, not a bar.** A known sanctions link would rule out payment entirely rather than add a penalty.
 - **Outage cost is constant per day.** In practice client churn accelerates after the first week, which would make restore time matter even more.

@@ -36,7 +36,7 @@ worked_example:
   demand: 2.5             # demand used on page 2 and for "our firm today" on the map
 
 bargaining:
-  prior_median: 2.5       # crew prior: log Rbar ~ Normal(log prior_median, prior_sdlog)
+  prior_median: 2.5       # attacker prior: log Rbar ~ Normal(log prior_median, prior_sdlog)
   prior_sdlog: 0.7
   incident_sdlog: 0.4     # log R*_t = log Rbar + eps, eps ~ Normal(0, incident_sdlog)
   grid_n: 400

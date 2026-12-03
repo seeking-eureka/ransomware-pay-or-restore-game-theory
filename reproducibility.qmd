@@ -39,7 +39,7 @@ The rendered site is written to `docs/`. Run `R/run_all.R` with `Rscript` from a
 | `R/01_utils.R` | Closed-form costs and walk-away point, triangular and Beta samplers, formatters, result read/write helpers | Shared functions |
 | `R/20_walkaway.R` | Reference cases, decision-map boundaries, the cost components of the three paths, the leak-term sensitivity and firm profiles | `walkaway.rds` |
 | `R/30_mc_drivers.R` | Monte Carlo over all inputs; first-order variance shares for the walk-away point and the pay decision, on five seeds and at three demand spreads | `mc_drivers.rds` |
-| `R/31_bargaining.R` | The crew's belief grid, its best demand and the Bayesian update after a payment or refusal | Shared functions |
+| `R/31_bargaining.R` | The attacker's belief grid, its best demand and the Bayesian update after a payment or refusal | Shared functions |
 | `R/32_reputation.R` | 10-year repeated game for every attack rate on the slider, the targeting-response sweep and the pay-once credibility test in present value | `reputation.rds`, `reputation_grid.rds` |
 | `R/35_sensitivity.R` | One-at-a-time swings and the market-calibration run | `sensitivity.rds` |
 | `R/80_diagnostics.R` | The checks shown on the Governance page, including the JavaScript–R parity check and the discounting and deviate-once checks | `diagnostics.rds` |
@@ -110,12 +110,12 @@ tibble(
 ::: {.reader-note}
 **How to read the table.** Each row is one model input from `params.yaml`, the single file that sets every number in the analysis. The base column is the value used for the worked example and the firm profiles. The distribution is the range drawn from in the Monte Carlo: a triangular range lists its lowest, most likely and highest values, and a Beta range lists its two shape values. The status marks each input as an assumption and names any supporting source.
 
-**What the table tells you.** To test a different view, change a value in `params.yaml` and rerun the pipeline; no code needs editing. Simulation settings such as the number of draws, the crew's starting belief and the attack-rate grid sit in the same file, below the inputs. The seeds fix every random draw, so two people with the same file get the same numbers.
+**What the table tells you.** To test a different view, change a value in `params.yaml` and rerun the pipeline; no code needs editing. Simulation settings such as the number of draws, the attacker's starting belief and the attack-rate grid sit in the same file, below the inputs. The seeds fix every random draw, so two people with the same file get the same numbers.
 :::
 
 ## Tests {#tests}
 
-Two layers of checks guard the results. Unit tests in `tests/testthat/` check the closed-form model against the seven reference cases and the worked example from the project outline, the indifference condition, the staged-path reference values, the samplers, the crew's opening demand and the share of incidents in which paying the base demand is cheaper. They run again each time this page is rendered, and the table below shows the results. The pipeline diagnostics (`r sum(diag$result == "Pass")` of `r nrow(diag)` passing in this build) are shown on the [Governance](governance.qmd#diagnostics) page.
+Two layers of checks guard the results. Unit tests in `tests/testthat/` check the closed-form model against the seven reference cases and the worked example from the project outline, the indifference condition, the staged-path reference values, the samplers, the attacker's opening demand and the share of incidents in which paying the base demand is cheaper. They run again each time this page is rendered, and the table below shows the results. The pipeline diagnostics (`r sum(diag$result == "Pass")` of `r nrow(diag)` passing in this build) are shown on the [Governance](governance.qmd#diagnostics) page.
 
 ```{r}
 #| label: tbl-tests

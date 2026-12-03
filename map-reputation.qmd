@@ -1,6 +1,6 @@
 ---
 title: "Decision Map & Reputation"
-subtitle: "Where the pay line sits, and what each choice teaches the crew"
+subtitle: "Where the pay line sits, and what each choice teaches the attacker"
 ---
 
 ```{r setup}
@@ -33,7 +33,7 @@ ojs_define(base_params = as.data.frame(BASE), rep_grid = rep$grid |> select(p0, 
 
 ## The decision map
 
-The map below puts the board's two unknowns on one picture: how long a restore would take (across) and what the crew demands (up). Below the line, paying is cheaper than restoring; above it, we should refuse. Move the slider to see how much the line depends on trust in our backups. The map describes the day-one choice, before any restore has been tried.
+The map below puts the board's two unknowns on one picture: how long a restore would take (across) and what the attacker demands (up). Below the line, paying is cheaper than restoring; above it, we should refuse. Move the slider to see how much the line depends on trust in our backups. The map describes the day-one choice, before any restore has been tried.
 
 ```{ojs}
 //| echo: false
@@ -109,20 +109,20 @@ decision_map(wa$boundaries, 0.8) +
 ```
 
 ::: {.reader-note}
-**How to read the plot.** Restore time runs across the bottom and the crew's demand runs up the side. The solid line is our walk-away point: the most it would be worth paying at each restore time. In the amber area below it, paying is cheaper; in the blue area above it, restoring is cheaper. The dashed gray line keeps the base case in view while you move the slider, and the black dot marks our firm today.
+**How to read the plot.** Restore time runs across the bottom and the attacker's demand runs up the side. The solid line is our walk-away point: the most it would be worth paying at each restore time. In the amber area below it, paying is cheaper; in the blue area above it, restoring is cheaper. The dashed gray line keeps the base case in view while you move the slider, and the black dot marks our firm today.
 
 **What the plot tells you.** At the most likely input values, our firm's dot sits just above its line: a `r fmt_m(D_BASE)` demand against a `r fmt_m(wa$R_base, 2)` walk-away point, a gap well inside the model's uncertainty. Weaker backups push the line up and turn more demands into rational payments. Stronger backups and faster restores pull it down. Below about `r fmt_num(wa$T0, 1)` days of restore time at base credibility, no demand is worth paying.
 :::
 
-## What each choice teaches the crew
+## What each choice teaches the attacker
 
-Each incident is also a lesson for the crew. A crew that is paid concludes we value our systems more than it guessed, and asks for more next time. A crew that is refused lowers its estimate, and its next demand falls. We simulate a 10-year horizon in which the crew learns from every incident and favors targets that have paid before. For a firm that never pays, lower demands are not the benefit; the benefit is that a crew expecting less attacks less often.
+Each incident is also a lesson for the attacker. Once paid, it concludes we value our systems more than it guessed, and asks for more next time. Once refused, it lowers its estimate, and its next demand falls. We simulate a 10-year horizon in which the attacker learns from every incident and favors targets that have paid before. For a firm that never pays, lower demands are not the benefit; the benefit is that an attacker expecting less strikes less often.
 
 We compare two policies. **Pay when worth it** means paying whenever, in that incident, the demand is below our walk-away point. **Never pay** means refusing every time, committed in advance.
 
 ```{r}
 #| label: fig-demand-path
-#| fig-cap: "Average demand the crew posts at each successive attack, by firm and policy, at a 15% annual attack rate."
+#| fig-cap: "Average demand the attacker posts at each successive attack, by firm and policy, at a 15% annual attack rate."
 #| fig-alt: "Three lines over attacks one to four. Never pay falls steadily. Our firm, paying when worth it, stays roughly flat. The fragile firm, paying when worth it, rises with each attack."
 #| fig-height: 4.6
 base_grid <- at_p0(p0b)
@@ -142,15 +142,15 @@ ggplot(dp, aes(attack, demand, color = policy, group = series)) +
   scale_color_manual(values = POLICY_COLS, guide = "none") +
   scale_linetype_manual(values = c("solid", "solid", "22"), guide = "none") +
   scale_x_continuous("Attack number", breaks = 1:4, limits = c(1, 5.6)) +
-  scale_y_continuous("Crew's demand", labels = \(x) paste0("$", x, "M"), limits = c(0, 5)) +
+  scale_y_continuous("Attacker's demand", labels = \(x) paste0("$", x, "M"), limits = c(0, 5)) +
   labs(title = "Refusing pulls the next demand down; paying pushes it up",
        subtitle = "Average demand at each successive attack ($M)")
 ```
 
 ::: {.reader-note}
-**How to read the plot.** Each line follows the crew's demand from the first attack to the fourth. The blue line is a firm that never pays; because the crew learns only from refusals, its path is the same for any firm. The orange lines are firms that pay when the demand is below their walk-away point: dashed for our firm, solid for the fragile one. Points are averages over the simulated paths that reach each attack.
+**How to read the plot.** Each line follows the attacker's demand from the first attack to the fourth. The blue line is a firm that never pays; because the attacker learns only from refusals, its path is the same for any firm. The orange lines are firms that pay when the demand is below their walk-away point: dashed for our firm, solid for the fragile one. Points are averages over the simulated paths that reach each attack.
 
-**What the plot tells you.** Refusal teaches the crew that we are a poor prospect: its demand falls from `r fmt_m(rep$demand_seqs$R[1], 2)` to `r fmt_m(rep$demand_seqs$R[3], 2)` by the third attack. The fragile firm, which pays almost every time, sees demands climb to `r fmt_m(base_grid$demand_4[base_grid$firm == "fragile" & base_grid$policy == "rational"], 2)` by the fourth. In one survey, 78% of payers were attacked again and 63% of those were asked for more, though it does not compare payers with non-payers ([Infosecurity Magazine, February 2024](https://www.infosecurity-magazine.com/news/orgs-repeat-ransomware-paying/)).
+**What the plot tells you.** Refusal teaches the attacker that we are a poor prospect: its demand falls from `r fmt_m(rep$demand_seqs$R[1], 2)` to `r fmt_m(rep$demand_seqs$R[3], 2)` by the third attack. The fragile firm, which pays almost every time, sees demands climb to `r fmt_m(base_grid$demand_4[base_grid$firm == "fragile" & base_grid$policy == "rational"], 2)` by the fourth. In one survey, 78% of payers were attacked again and 63% of those were asked for more, though it does not compare payers with non-payers ([Infosecurity Magazine, February 2024](https://www.infosecurity-magazine.com/news/orgs-repeat-ransomware-paying/)).
 :::
 
 ## Ten years of cost
@@ -249,9 +249,9 @@ The more often you expect to be attacked, the more a reputation for refusing is 
 
 ## Why the policy must be credible
 
-A no-pay policy is only worth what the crew believes about it, and a policy breaks under pressure when breaking it pays. In the moment, a fragile firm facing the first `r fmt_m(rep$opening, 2)` demand saves about `r fmt_m(fr$in_moment_saving)` by paying, because its walk-away point is `r fmt_m(fr$R_star, 2)`.
+A no-pay policy is only worth what the attacker believes about it, and a policy breaks under pressure when breaking it pays. In the moment, a fragile firm facing the first `r fmt_m(rep$opening, 2)` demand saves about `r fmt_m(fr$in_moment_saving)` by paying, because its walk-away point is `r fmt_m(fr$R_star, 2)`.
 
-To test whether that temptation should win, we compare never paying with paying once, at the first incident, and never again. Costs are in present value at a `r fmt_pct(P$reputation$discount_rate)` discount rate, so the saving on the day counts in full and later attacks count for less. For the fragile firm, paying once costs `r fmt_m(pv_of(eta_b, "fragile", "deviate_once"))` over 10 years against `r fmt_m(pv_of(eta_b, "fragile", "never"))` for never paying: the extra attacks it invites outweigh the saving, so the policy is credible, by a margin of `r fmt_m(pv_of(eta_b, "fragile", "deviate_once") - pv_of(eta_b, "fragile", "never"))`. For our firm the margin is `r fmt_m(pv_of(eta_b, "typical", "deviate_once") - pv_of(eta_b, "typical", "never"))`. If crews ignore past payments, the result reverses: paying once saves the fragile firm `r fmt_m(pv_of(0, "fragile", "never") - pv_of(0, "fragile", "deviate_once"))`, and the policy is not credible.
+To test whether that temptation should win, we compare never paying with paying once, at the first incident, and never again. Costs are in present value at a `r fmt_pct(P$reputation$discount_rate)` discount rate, so the saving on the day counts in full and later attacks count for less. For the fragile firm, paying once costs `r fmt_m(pv_of(eta_b, "fragile", "deviate_once"))` over 10 years against `r fmt_m(pv_of(eta_b, "fragile", "never"))` for never paying: the extra attacks it invites outweigh the saving, so the policy is credible, by a margin of `r fmt_m(pv_of(eta_b, "fragile", "deviate_once") - pv_of(eta_b, "fragile", "never"))`. For our firm the margin is `r fmt_m(pv_of(eta_b, "typical", "deviate_once") - pv_of(eta_b, "typical", "never"))`. If attackers ignore past payments, the result reverses: paying once saves the fragile firm `r fmt_m(pv_of(0, "fragile", "never") - pv_of(0, "fragile", "deviate_once"))`, and the policy is not credible.
 
 A resilient firm faces no such test. Its walk-away point is `r fmt_m(prof$R_star[prof$profile == "resilient"], 2)`, so refusing is also its cheapest move on the day. Its policy is believed because it never has to be enforced against its own interest. Resilience is what turns a stated policy into a believed one.
 
@@ -259,7 +259,7 @@ A resilient firm faces no such test. Its walk-away point is `r fmt_m(prof$R_star
 
 ```{r}
 #| label: tbl-eta
-#| tbl-cap: "Expected 10-year cost ($M) by how strongly crews favor firms that have paid before, at a 15% annual attack rate."
+#| tbl-cap: "Expected 10-year cost ($M) by how strongly attackers favor firms that have paid before, at a 15% annual attack rate."
 rep$eta |>
   filter(eta %in% unlist(P$reputation$eta_table)) |>
   select(eta, firm, policy, cost_10y) |>
@@ -285,9 +285,9 @@ rep$eta |>
 ```
 
 ::: {.reader-note}
-**How to read the table.** Each row sets how strongly crews favor firms that have paid before. Zero means they don't care; one means a firm whose expected payout is twice as high is attacked twice as often. Each cell is the expected 10-year cost for one firm and policy, in $M. The cheaper policy in each row and firm is in bold.
+**How to read the table.** Each row sets how strongly attackers favor firms that have paid before. Zero means they don't care; one means a firm whose expected payout is twice as high is attacked twice as often. Each cell is the expected 10-year cost for one firm and policy, in $M. The cheaper policy in each row and firm is in bold.
 
-**What the table tells you.** With no targeting response, paying when worth it is always cheaper, because it is the best choice in each incident by construction. Never paying wins once crews favor known payers: above about `r fmt_num(be_of("typical"), 2)` for our firm and `r fmt_num(be_of("fragile"), 2)` for the fragile firm. The whole reputation benefit rests on this one behavioral assumption. If crews ignore past payments, the case for never paying must rest on other grounds, such as sanctions risk.
+**What the table tells you.** With no targeting response, paying when worth it is always cheaper, because it is the best choice in each incident by construction. Never paying wins once attackers favor known payers: above about `r fmt_num(be_of("typical"), 2)` for our firm and `r fmt_num(be_of("fragile"), 2)` for the fragile firm. The whole reputation benefit rests on this one behavioral assumption. If attackers ignore past payments, the case for never paying must rest on other grounds, such as sanctions risk.
 :::
 
 The case for a no-pay reputation rests on attackers favoring known payers. Industry surveys show that many payers are attacked again, but they do not report how often non-payers are, so the strength of this effect is unmeasured. It is the model's most important assumption.

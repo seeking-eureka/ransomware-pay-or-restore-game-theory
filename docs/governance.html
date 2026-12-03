@@ -214,7 +214,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">eta =</span> <span class="fu">sprintf</span>(<span class="st">"%g (tested %g to %g)"</span>, P<span class="sc">$</span>reputation<span class="sc">$</span>eta_base, <span class="fu">min</span>(ETA_FINE), <span class="fu">max</span>(ETA_FINE)),</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">p0 =</span> <span class="fu">sprintf</span>(<span class="st">"%s a year (%s to %s on the slider)"</span>, <span class="fu">fmt_pct</span>(P<span class="sc">$</span>reputation<span class="sc">$</span>p0_base), <span class="fu">fmt_pct</span>(<span class="fu">min</span>(P0_GRID)), <span class="fu">fmt_pct</span>(<span class="fu">max</span>(P0_GRID))),</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">posted =</span> <span class="st">"One take-it-or-leave-it demand per incident"</span>,</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">crew =</span> <span class="fu">sprintf</span>(<span class="st">"One crew over %d years"</span>, P<span class="sc">$</span>reputation<span class="sc">$</span>years)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">attacker =</span> <span class="fu">sprintf</span>(<span class="st">"One attacker over %d years"</span>, P<span class="sc">$</span>reputation<span class="sc">$</span>years)</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="fu">file.path</span>(PROJECT_ROOT, <span class="st">"data"</span>, <span class="st">"assumptions_register.csv"</span>), <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">value =</span> values[param]) <span class="sc">|&gt;</span></span>
@@ -232,23 +232,23 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
 </figcaption>
 <div aria-describedby="tbl-assumptions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="ckjpflxptp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ckjpflxptp table {
+<div id="dhzcwpagxh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#dhzcwpagxh table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ckjpflxptp thead, #ckjpflxptp tbody, #ckjpflxptp tfoot, #ckjpflxptp tr, #ckjpflxptp td, #ckjpflxptp th {
+#dhzcwpagxh thead, #dhzcwpagxh tbody, #dhzcwpagxh tfoot, #dhzcwpagxh tr, #dhzcwpagxh td, #dhzcwpagxh th {
   border-style: none;
 }
 
-#ckjpflxptp p {
+#dhzcwpagxh p {
   margin: 0;
   padding: 0;
 }
 
-#ckjpflxptp .gt_table {
+#dhzcwpagxh .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -274,12 +274,12 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   border-left-color: #D3D3D3;
 }
 
-#ckjpflxptp .gt_caption {
+#dhzcwpagxh .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ckjpflxptp .gt_title {
+#dhzcwpagxh .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -291,7 +291,7 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   border-bottom-width: 0;
 }
 
-#ckjpflxptp .gt_subtitle {
+#dhzcwpagxh .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -303,7 +303,7 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   border-top-width: 0;
 }
 
-#ckjpflxptp .gt_heading {
+#dhzcwpagxh .gt_heading {
   background-color: #FFFFFF;
   text-align: left;
   border-bottom-color: #FFFFFF;
@@ -315,13 +315,13 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   border-right-color: #D3D3D3;
 }
 
-#ckjpflxptp .gt_bottom_border {
+#dhzcwpagxh .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ckjpflxptp .gt_col_headings {
+#dhzcwpagxh .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -336,7 +336,7 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   border-right-color: #D3D3D3;
 }
 
-#ckjpflxptp .gt_col_heading {
+#dhzcwpagxh .gt_col_heading {
   color: #333333;
   background-color: #F2F2F2;
   font-size: 100%;
@@ -356,7 +356,7 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   overflow-x: hidden;
 }
 
-#ckjpflxptp .gt_column_spanner_outer {
+#dhzcwpagxh .gt_column_spanner_outer {
   color: #333333;
   background-color: #F2F2F2;
   font-size: 100%;
@@ -368,15 +368,15 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   padding-right: 4px;
 }
 
-#ckjpflxptp .gt_column_spanner_outer:first-child {
+#dhzcwpagxh .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ckjpflxptp .gt_column_spanner_outer:last-child {
+#dhzcwpagxh .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ckjpflxptp .gt_column_spanner {
+#dhzcwpagxh .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -388,11 +388,11 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   width: 100%;
 }
 
-#ckjpflxptp .gt_spanner_row {
+#dhzcwpagxh .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ckjpflxptp .gt_group_heading {
+#dhzcwpagxh .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -418,7 +418,7 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   text-align: left;
 }
 
-#ckjpflxptp .gt_empty_group_heading {
+#dhzcwpagxh .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -433,15 +433,15 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   vertical-align: middle;
 }
 
-#ckjpflxptp .gt_from_md > :first-child {
+#dhzcwpagxh .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ckjpflxptp .gt_from_md > :last-child {
+#dhzcwpagxh .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ckjpflxptp .gt_row {
+#dhzcwpagxh .gt_row {
   padding-top: 5px;
   padding-bottom: 5px;
   padding-left: 5px;
@@ -460,7 +460,7 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   overflow-x: hidden;
 }
 
-#ckjpflxptp .gt_stub {
+#dhzcwpagxh .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -473,7 +473,7 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   padding-right: 5px;
 }
 
-#ckjpflxptp .gt_stub_row_group {
+#dhzcwpagxh .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -487,15 +487,15 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   vertical-align: top;
 }
 
-#ckjpflxptp .gt_row_group_first td {
+#dhzcwpagxh .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ckjpflxptp .gt_row_group_first th {
+#dhzcwpagxh .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ckjpflxptp .gt_summary_row {
+#dhzcwpagxh .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -505,16 +505,16 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   padding-right: 5px;
 }
 
-#ckjpflxptp .gt_first_summary_row {
+#dhzcwpagxh .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ckjpflxptp .gt_first_summary_row.thick {
+#dhzcwpagxh .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ckjpflxptp .gt_last_summary_row {
+#dhzcwpagxh .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -524,7 +524,7 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   border-bottom-color: #D3D3D3;
 }
 
-#ckjpflxptp .gt_grand_summary_row {
+#dhzcwpagxh .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -534,7 +534,7 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   padding-right: 5px;
 }
 
-#ckjpflxptp .gt_first_grand_summary_row {
+#dhzcwpagxh .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -544,7 +544,7 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   border-top-color: #D3D3D3;
 }
 
-#ckjpflxptp .gt_last_grand_summary_row_top {
+#dhzcwpagxh .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -554,11 +554,11 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   border-bottom-color: #D3D3D3;
 }
 
-#ckjpflxptp .gt_striped {
+#dhzcwpagxh .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ckjpflxptp .gt_table_body {
+#dhzcwpagxh .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -567,7 +567,7 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   border-bottom-color: #D3D3D3;
 }
 
-#ckjpflxptp .gt_footnotes {
+#dhzcwpagxh .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -581,7 +581,7 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   border-right-color: #D3D3D3;
 }
 
-#ckjpflxptp .gt_footnote {
+#dhzcwpagxh .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -590,7 +590,7 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   padding-right: 5px;
 }
 
-#ckjpflxptp .gt_sourcenotes {
+#dhzcwpagxh .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -604,7 +604,7 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   border-right-color: #D3D3D3;
 }
 
-#ckjpflxptp .gt_sourcenote {
+#dhzcwpagxh .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -612,72 +612,72 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
   padding-right: 5px;
 }
 
-#ckjpflxptp .gt_left {
+#dhzcwpagxh .gt_left {
   text-align: left;
 }
 
-#ckjpflxptp .gt_center {
+#dhzcwpagxh .gt_center {
   text-align: center;
 }
 
-#ckjpflxptp .gt_right {
+#dhzcwpagxh .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ckjpflxptp .gt_font_normal {
+#dhzcwpagxh .gt_font_normal {
   font-weight: normal;
 }
 
-#ckjpflxptp .gt_font_bold {
+#dhzcwpagxh .gt_font_bold {
   font-weight: bold;
 }
 
-#ckjpflxptp .gt_font_italic {
+#dhzcwpagxh .gt_font_italic {
   font-style: italic;
 }
 
-#ckjpflxptp .gt_super {
+#dhzcwpagxh .gt_super {
   font-size: 65%;
 }
 
-#ckjpflxptp .gt_footnote_marks {
+#dhzcwpagxh .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ckjpflxptp .gt_asterisk {
+#dhzcwpagxh .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ckjpflxptp .gt_indent_1 {
+#dhzcwpagxh .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ckjpflxptp .gt_indent_2 {
+#dhzcwpagxh .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ckjpflxptp .gt_indent_3 {
+#dhzcwpagxh .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ckjpflxptp .gt_indent_4 {
+#dhzcwpagxh .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ckjpflxptp .gt_indent_5 {
+#dhzcwpagxh .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ckjpflxptp .katex-display {
+#dhzcwpagxh .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ckjpflxptp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#dhzcwpagxh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -724,7 +724,7 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
 <td class="gt_row gt_left" headers="value">0.85 (Beta(17, 3))</td>
 <td class="gt_row gt_left" headers="basis">Firm assumption</td>
 <td class="gt_row gt_left" headers="owner">CISO</td>
-<td class="gt_row gt_left" headers="review_trigger">Incident-response retainer briefing on the active crew</td>
+<td class="gt_row gt_left" headers="review_trigger">Incident-response retainer briefing on the active attacker</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="id">A5</td>
@@ -744,7 +744,7 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="id">A7</td>
-<td class="gt_row gt_left" headers="assumption">Crew's prior belief</td>
+<td class="gt_row gt_left" headers="assumption">Attacker's prior belief</td>
 <td class="gt_row gt_left" headers="value">Median $2.5M, log-sd 0.7; incident-to-incident log-sd 0.4</td>
 <td class="gt_row gt_left" headers="basis">Firm assumption at the high end of published figures (Sophos 2025 median demand $1.32M; Coveware Q3 2026 median payment $400K)</td>
 <td class="gt_row gt_left" headers="owner">CISO</td>
@@ -756,7 +756,7 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
 <td class="gt_row gt_left" headers="value">1 (tested 0 to 1.5)</td>
 <td class="gt_row gt_left" headers="basis">Firm assumption; direction suggested but not measured by repeat-attack surveys</td>
 <td class="gt_row gt_left" headers="owner">Chief Risk Officer</td>
-<td class="gt_row gt_left" headers="review_trigger">Any evidence on how crews pick repeat targets</td>
+<td class="gt_row gt_left" headers="review_trigger">Any evidence on how attackers pick repeat targets</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="id">A8b</td>
@@ -776,11 +776,11 @@ Table&nbsp;1: Assumptions register. Each assumption has an owner and a trigger f
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="id">A10</td>
-<td class="gt_row gt_left" headers="assumption">Single crew</td>
-<td class="gt_row gt_left" headers="value">One crew over 10 years</td>
-<td class="gt_row gt_left" headers="basis">Simplification; one crew learns from our history</td>
+<td class="gt_row gt_left" headers="assumption">Single attacker</td>
+<td class="gt_row gt_left" headers="value">One attacker over 10 years</td>
+<td class="gt_row gt_left" headers="basis">Simplification; one attacker learns from our history</td>
 <td class="gt_row gt_left" headers="owner">Chief Risk Officer</td>
-<td class="gt_row gt_left" headers="review_trigger">Evidence of shared intelligence among crews</td>
+<td class="gt_row gt_left" headers="review_trigger">Evidence of shared intelligence among attackers</td>
 </tr>
 </tbody>
 </table>
@@ -818,23 +818,23 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
 </figcaption>
 <div aria-describedby="tbl-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="mufvxsauox" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#mufvxsauox table {
+<div id="dkjzlmjfam" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#dkjzlmjfam table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#mufvxsauox thead, #mufvxsauox tbody, #mufvxsauox tfoot, #mufvxsauox tr, #mufvxsauox td, #mufvxsauox th {
+#dkjzlmjfam thead, #dkjzlmjfam tbody, #dkjzlmjfam tfoot, #dkjzlmjfam tr, #dkjzlmjfam td, #dkjzlmjfam th {
   border-style: none;
 }
 
-#mufvxsauox p {
+#dkjzlmjfam p {
   margin: 0;
   padding: 0;
 }
 
-#mufvxsauox .gt_table {
+#dkjzlmjfam .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -860,12 +860,12 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   border-left-color: #D3D3D3;
 }
 
-#mufvxsauox .gt_caption {
+#dkjzlmjfam .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#mufvxsauox .gt_title {
+#dkjzlmjfam .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -877,7 +877,7 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   border-bottom-width: 0;
 }
 
-#mufvxsauox .gt_subtitle {
+#dkjzlmjfam .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -889,7 +889,7 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   border-top-width: 0;
 }
 
-#mufvxsauox .gt_heading {
+#dkjzlmjfam .gt_heading {
   background-color: #FFFFFF;
   text-align: left;
   border-bottom-color: #FFFFFF;
@@ -901,13 +901,13 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   border-right-color: #D3D3D3;
 }
 
-#mufvxsauox .gt_bottom_border {
+#dkjzlmjfam .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#mufvxsauox .gt_col_headings {
+#dkjzlmjfam .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -922,7 +922,7 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   border-right-color: #D3D3D3;
 }
 
-#mufvxsauox .gt_col_heading {
+#dkjzlmjfam .gt_col_heading {
   color: #333333;
   background-color: #F2F2F2;
   font-size: 100%;
@@ -942,7 +942,7 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   overflow-x: hidden;
 }
 
-#mufvxsauox .gt_column_spanner_outer {
+#dkjzlmjfam .gt_column_spanner_outer {
   color: #333333;
   background-color: #F2F2F2;
   font-size: 100%;
@@ -954,15 +954,15 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   padding-right: 4px;
 }
 
-#mufvxsauox .gt_column_spanner_outer:first-child {
+#dkjzlmjfam .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#mufvxsauox .gt_column_spanner_outer:last-child {
+#dkjzlmjfam .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#mufvxsauox .gt_column_spanner {
+#dkjzlmjfam .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -974,11 +974,11 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   width: 100%;
 }
 
-#mufvxsauox .gt_spanner_row {
+#dkjzlmjfam .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#mufvxsauox .gt_group_heading {
+#dkjzlmjfam .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1004,7 +1004,7 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   text-align: left;
 }
 
-#mufvxsauox .gt_empty_group_heading {
+#dkjzlmjfam .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1019,15 +1019,15 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   vertical-align: middle;
 }
 
-#mufvxsauox .gt_from_md > :first-child {
+#dkjzlmjfam .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#mufvxsauox .gt_from_md > :last-child {
+#dkjzlmjfam .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#mufvxsauox .gt_row {
+#dkjzlmjfam .gt_row {
   padding-top: 5px;
   padding-bottom: 5px;
   padding-left: 5px;
@@ -1046,7 +1046,7 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   overflow-x: hidden;
 }
 
-#mufvxsauox .gt_stub {
+#dkjzlmjfam .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1059,7 +1059,7 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   padding-right: 5px;
 }
 
-#mufvxsauox .gt_stub_row_group {
+#dkjzlmjfam .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1073,15 +1073,15 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   vertical-align: top;
 }
 
-#mufvxsauox .gt_row_group_first td {
+#dkjzlmjfam .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#mufvxsauox .gt_row_group_first th {
+#dkjzlmjfam .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#mufvxsauox .gt_summary_row {
+#dkjzlmjfam .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1091,16 +1091,16 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   padding-right: 5px;
 }
 
-#mufvxsauox .gt_first_summary_row {
+#dkjzlmjfam .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#mufvxsauox .gt_first_summary_row.thick {
+#dkjzlmjfam .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#mufvxsauox .gt_last_summary_row {
+#dkjzlmjfam .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1110,7 +1110,7 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   border-bottom-color: #D3D3D3;
 }
 
-#mufvxsauox .gt_grand_summary_row {
+#dkjzlmjfam .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1120,7 +1120,7 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   padding-right: 5px;
 }
 
-#mufvxsauox .gt_first_grand_summary_row {
+#dkjzlmjfam .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1130,7 +1130,7 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   border-top-color: #D3D3D3;
 }
 
-#mufvxsauox .gt_last_grand_summary_row_top {
+#dkjzlmjfam .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1140,11 +1140,11 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   border-bottom-color: #D3D3D3;
 }
 
-#mufvxsauox .gt_striped {
+#dkjzlmjfam .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#mufvxsauox .gt_table_body {
+#dkjzlmjfam .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1153,7 +1153,7 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   border-bottom-color: #D3D3D3;
 }
 
-#mufvxsauox .gt_footnotes {
+#dkjzlmjfam .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1167,7 +1167,7 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   border-right-color: #D3D3D3;
 }
 
-#mufvxsauox .gt_footnote {
+#dkjzlmjfam .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1176,7 +1176,7 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   padding-right: 5px;
 }
 
-#mufvxsauox .gt_sourcenotes {
+#dkjzlmjfam .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1190,7 +1190,7 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   border-right-color: #D3D3D3;
 }
 
-#mufvxsauox .gt_sourcenote {
+#dkjzlmjfam .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1198,72 +1198,72 @@ Table&nbsp;2: Walk-away point when one input moves to its 10th or 90th percentil
   padding-right: 5px;
 }
 
-#mufvxsauox .gt_left {
+#dkjzlmjfam .gt_left {
   text-align: left;
 }
 
-#mufvxsauox .gt_center {
+#dkjzlmjfam .gt_center {
   text-align: center;
 }
 
-#mufvxsauox .gt_right {
+#dkjzlmjfam .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#mufvxsauox .gt_font_normal {
+#dkjzlmjfam .gt_font_normal {
   font-weight: normal;
 }
 
-#mufvxsauox .gt_font_bold {
+#dkjzlmjfam .gt_font_bold {
   font-weight: bold;
 }
 
-#mufvxsauox .gt_font_italic {
+#dkjzlmjfam .gt_font_italic {
   font-style: italic;
 }
 
-#mufvxsauox .gt_super {
+#dkjzlmjfam .gt_super {
   font-size: 65%;
 }
 
-#mufvxsauox .gt_footnote_marks {
+#dkjzlmjfam .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#mufvxsauox .gt_asterisk {
+#dkjzlmjfam .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#mufvxsauox .gt_indent_1 {
+#dkjzlmjfam .gt_indent_1 {
   text-indent: 5px;
 }
 
-#mufvxsauox .gt_indent_2 {
+#dkjzlmjfam .gt_indent_2 {
   text-indent: 10px;
 }
 
-#mufvxsauox .gt_indent_3 {
+#dkjzlmjfam .gt_indent_3 {
   text-indent: 15px;
 }
 
-#mufvxsauox .gt_indent_4 {
+#dkjzlmjfam .gt_indent_4 {
   text-indent: 20px;
 }
 
-#mufvxsauox .gt_indent_5 {
+#dkjzlmjfam .gt_indent_5 {
   text-indent: 25px;
 }
 
-#mufvxsauox .katex-display {
+#dkjzlmjfam .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#mufvxsauox div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#dkjzlmjfam div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1400,7 +1400,7 @@ Input range
 </div>
 <div class="reader-note">
 <p><strong>How to read the table.</strong> Each row moves one input from a low value to a high value: the points below which 10% and 90% of its range fall. Everything else stays at base. The next two columns give the walk-away point at each end, and the swing is the gap between them. Rows are sorted with the biggest swing at the top.</p>
-<p><strong>What the table tells you.</strong> Restore time moves the walk-away point by $4.73M, more than any other input, followed by backup credibility at $2.97M. Better information on both, for example from a full restore test, is the most valuable input the board can buy. Decrypt and validate time, which the crew’s tooling sets, is the third-largest swing: even after paying, the platform stays down for about 9 days at base.</p>
+<p><strong>What the table tells you.</strong> Restore time moves the walk-away point by $4.73M, more than any other input, followed by backup credibility at $2.97M. Better information on both, for example from a full restore test, is the most valuable input the board can buy. Decrypt and validate time, which the attacker’s tooling sets, is the third-largest swing: even after paying, the platform stays down for about 9 days at base.</p>
 </div>
 <div class="cell">
 <details class="code-fold">
@@ -1421,23 +1421,23 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
 </figcaption>
 <div aria-describedby="tbl-calibration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="udawdbopcy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#udawdbopcy table {
+<div id="uosssrdnwo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#uosssrdnwo table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#udawdbopcy thead, #udawdbopcy tbody, #udawdbopcy tfoot, #udawdbopcy tr, #udawdbopcy td, #udawdbopcy th {
+#uosssrdnwo thead, #uosssrdnwo tbody, #uosssrdnwo tfoot, #uosssrdnwo tr, #uosssrdnwo td, #uosssrdnwo th {
   border-style: none;
 }
 
-#udawdbopcy p {
+#uosssrdnwo p {
   margin: 0;
   padding: 0;
 }
 
-#udawdbopcy .gt_table {
+#uosssrdnwo .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1463,12 +1463,12 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   border-left-color: #D3D3D3;
 }
 
-#udawdbopcy .gt_caption {
+#uosssrdnwo .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#udawdbopcy .gt_title {
+#uosssrdnwo .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1480,7 +1480,7 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   border-bottom-width: 0;
 }
 
-#udawdbopcy .gt_subtitle {
+#uosssrdnwo .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1492,7 +1492,7 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   border-top-width: 0;
 }
 
-#udawdbopcy .gt_heading {
+#uosssrdnwo .gt_heading {
   background-color: #FFFFFF;
   text-align: left;
   border-bottom-color: #FFFFFF;
@@ -1504,13 +1504,13 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   border-right-color: #D3D3D3;
 }
 
-#udawdbopcy .gt_bottom_border {
+#uosssrdnwo .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#udawdbopcy .gt_col_headings {
+#uosssrdnwo .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1525,7 +1525,7 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   border-right-color: #D3D3D3;
 }
 
-#udawdbopcy .gt_col_heading {
+#uosssrdnwo .gt_col_heading {
   color: #333333;
   background-color: #F2F2F2;
   font-size: 100%;
@@ -1545,7 +1545,7 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   overflow-x: hidden;
 }
 
-#udawdbopcy .gt_column_spanner_outer {
+#uosssrdnwo .gt_column_spanner_outer {
   color: #333333;
   background-color: #F2F2F2;
   font-size: 100%;
@@ -1557,15 +1557,15 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   padding-right: 4px;
 }
 
-#udawdbopcy .gt_column_spanner_outer:first-child {
+#uosssrdnwo .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#udawdbopcy .gt_column_spanner_outer:last-child {
+#uosssrdnwo .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#udawdbopcy .gt_column_spanner {
+#uosssrdnwo .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1577,11 +1577,11 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   width: 100%;
 }
 
-#udawdbopcy .gt_spanner_row {
+#uosssrdnwo .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#udawdbopcy .gt_group_heading {
+#uosssrdnwo .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1607,7 +1607,7 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   text-align: left;
 }
 
-#udawdbopcy .gt_empty_group_heading {
+#uosssrdnwo .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1622,15 +1622,15 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   vertical-align: middle;
 }
 
-#udawdbopcy .gt_from_md > :first-child {
+#uosssrdnwo .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#udawdbopcy .gt_from_md > :last-child {
+#uosssrdnwo .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#udawdbopcy .gt_row {
+#uosssrdnwo .gt_row {
   padding-top: 5px;
   padding-bottom: 5px;
   padding-left: 5px;
@@ -1649,7 +1649,7 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   overflow-x: hidden;
 }
 
-#udawdbopcy .gt_stub {
+#uosssrdnwo .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1662,7 +1662,7 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   padding-right: 5px;
 }
 
-#udawdbopcy .gt_stub_row_group {
+#uosssrdnwo .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1676,15 +1676,15 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   vertical-align: top;
 }
 
-#udawdbopcy .gt_row_group_first td {
+#uosssrdnwo .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#udawdbopcy .gt_row_group_first th {
+#uosssrdnwo .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#udawdbopcy .gt_summary_row {
+#uosssrdnwo .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1694,16 +1694,16 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   padding-right: 5px;
 }
 
-#udawdbopcy .gt_first_summary_row {
+#uosssrdnwo .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#udawdbopcy .gt_first_summary_row.thick {
+#uosssrdnwo .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#udawdbopcy .gt_last_summary_row {
+#uosssrdnwo .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1713,7 +1713,7 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   border-bottom-color: #D3D3D3;
 }
 
-#udawdbopcy .gt_grand_summary_row {
+#uosssrdnwo .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1723,7 +1723,7 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   padding-right: 5px;
 }
 
-#udawdbopcy .gt_first_grand_summary_row {
+#uosssrdnwo .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1733,7 +1733,7 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   border-top-color: #D3D3D3;
 }
 
-#udawdbopcy .gt_last_grand_summary_row_top {
+#uosssrdnwo .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1743,11 +1743,11 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   border-bottom-color: #D3D3D3;
 }
 
-#udawdbopcy .gt_striped {
+#uosssrdnwo .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#udawdbopcy .gt_table_body {
+#uosssrdnwo .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1756,7 +1756,7 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   border-bottom-color: #D3D3D3;
 }
 
-#udawdbopcy .gt_footnotes {
+#uosssrdnwo .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1770,7 +1770,7 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   border-right-color: #D3D3D3;
 }
 
-#udawdbopcy .gt_footnote {
+#uosssrdnwo .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1779,7 +1779,7 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   padding-right: 5px;
 }
 
-#udawdbopcy .gt_sourcenotes {
+#uosssrdnwo .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1793,7 +1793,7 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   border-right-color: #D3D3D3;
 }
 
-#udawdbopcy .gt_sourcenote {
+#uosssrdnwo .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1801,72 +1801,72 @@ Table&nbsp;3: Share of simulated incidents in which paying is the cheaper path, 
   padding-right: 5px;
 }
 
-#udawdbopcy .gt_left {
+#uosssrdnwo .gt_left {
   text-align: left;
 }
 
-#udawdbopcy .gt_center {
+#uosssrdnwo .gt_center {
   text-align: center;
 }
 
-#udawdbopcy .gt_right {
+#uosssrdnwo .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#udawdbopcy .gt_font_normal {
+#uosssrdnwo .gt_font_normal {
   font-weight: normal;
 }
 
-#udawdbopcy .gt_font_bold {
+#uosssrdnwo .gt_font_bold {
   font-weight: bold;
 }
 
-#udawdbopcy .gt_font_italic {
+#uosssrdnwo .gt_font_italic {
   font-style: italic;
 }
 
-#udawdbopcy .gt_super {
+#uosssrdnwo .gt_super {
   font-size: 65%;
 }
 
-#udawdbopcy .gt_footnote_marks {
+#uosssrdnwo .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#udawdbopcy .gt_asterisk {
+#uosssrdnwo .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#udawdbopcy .gt_indent_1 {
+#uosssrdnwo .gt_indent_1 {
   text-indent: 5px;
 }
 
-#udawdbopcy .gt_indent_2 {
+#uosssrdnwo .gt_indent_2 {
   text-indent: 10px;
 }
 
-#udawdbopcy .gt_indent_3 {
+#uosssrdnwo .gt_indent_3 {
   text-indent: 15px;
 }
 
-#udawdbopcy .gt_indent_4 {
+#uosssrdnwo .gt_indent_4 {
   text-indent: 20px;
 }
 
-#udawdbopcy .gt_indent_5 {
+#uosssrdnwo .gt_indent_5 {
   text-indent: 25px;
 }
 
-#udawdbopcy .katex-display {
+#uosssrdnwo .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#udawdbopcy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#uosssrdnwo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1937,23 +1937,23 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
 </figcaption>
 <div aria-describedby="tbl-demand-spread-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="rsjcfdetnt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#rsjcfdetnt table {
+<div id="koqsbjaaha" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#koqsbjaaha table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#rsjcfdetnt thead, #rsjcfdetnt tbody, #rsjcfdetnt tfoot, #rsjcfdetnt tr, #rsjcfdetnt td, #rsjcfdetnt th {
+#koqsbjaaha thead, #koqsbjaaha tbody, #koqsbjaaha tfoot, #koqsbjaaha tr, #koqsbjaaha td, #koqsbjaaha th {
   border-style: none;
 }
 
-#rsjcfdetnt p {
+#koqsbjaaha p {
   margin: 0;
   padding: 0;
 }
 
-#rsjcfdetnt .gt_table {
+#koqsbjaaha .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1979,12 +1979,12 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   border-left-color: #D3D3D3;
 }
 
-#rsjcfdetnt .gt_caption {
+#koqsbjaaha .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#rsjcfdetnt .gt_title {
+#koqsbjaaha .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1996,7 +1996,7 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   border-bottom-width: 0;
 }
 
-#rsjcfdetnt .gt_subtitle {
+#koqsbjaaha .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2008,7 +2008,7 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   border-top-width: 0;
 }
 
-#rsjcfdetnt .gt_heading {
+#koqsbjaaha .gt_heading {
   background-color: #FFFFFF;
   text-align: left;
   border-bottom-color: #FFFFFF;
@@ -2020,13 +2020,13 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   border-right-color: #D3D3D3;
 }
 
-#rsjcfdetnt .gt_bottom_border {
+#koqsbjaaha .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#rsjcfdetnt .gt_col_headings {
+#koqsbjaaha .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2041,7 +2041,7 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   border-right-color: #D3D3D3;
 }
 
-#rsjcfdetnt .gt_col_heading {
+#koqsbjaaha .gt_col_heading {
   color: #333333;
   background-color: #F2F2F2;
   font-size: 100%;
@@ -2061,7 +2061,7 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   overflow-x: hidden;
 }
 
-#rsjcfdetnt .gt_column_spanner_outer {
+#koqsbjaaha .gt_column_spanner_outer {
   color: #333333;
   background-color: #F2F2F2;
   font-size: 100%;
@@ -2073,15 +2073,15 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   padding-right: 4px;
 }
 
-#rsjcfdetnt .gt_column_spanner_outer:first-child {
+#koqsbjaaha .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#rsjcfdetnt .gt_column_spanner_outer:last-child {
+#koqsbjaaha .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#rsjcfdetnt .gt_column_spanner {
+#koqsbjaaha .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2093,11 +2093,11 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   width: 100%;
 }
 
-#rsjcfdetnt .gt_spanner_row {
+#koqsbjaaha .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#rsjcfdetnt .gt_group_heading {
+#koqsbjaaha .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2123,7 +2123,7 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   text-align: left;
 }
 
-#rsjcfdetnt .gt_empty_group_heading {
+#koqsbjaaha .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2138,15 +2138,15 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   vertical-align: middle;
 }
 
-#rsjcfdetnt .gt_from_md > :first-child {
+#koqsbjaaha .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#rsjcfdetnt .gt_from_md > :last-child {
+#koqsbjaaha .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#rsjcfdetnt .gt_row {
+#koqsbjaaha .gt_row {
   padding-top: 5px;
   padding-bottom: 5px;
   padding-left: 5px;
@@ -2165,7 +2165,7 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   overflow-x: hidden;
 }
 
-#rsjcfdetnt .gt_stub {
+#koqsbjaaha .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2178,7 +2178,7 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   padding-right: 5px;
 }
 
-#rsjcfdetnt .gt_stub_row_group {
+#koqsbjaaha .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2192,15 +2192,15 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   vertical-align: top;
 }
 
-#rsjcfdetnt .gt_row_group_first td {
+#koqsbjaaha .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#rsjcfdetnt .gt_row_group_first th {
+#koqsbjaaha .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#rsjcfdetnt .gt_summary_row {
+#koqsbjaaha .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2210,16 +2210,16 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   padding-right: 5px;
 }
 
-#rsjcfdetnt .gt_first_summary_row {
+#koqsbjaaha .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#rsjcfdetnt .gt_first_summary_row.thick {
+#koqsbjaaha .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#rsjcfdetnt .gt_last_summary_row {
+#koqsbjaaha .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2229,7 +2229,7 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   border-bottom-color: #D3D3D3;
 }
 
-#rsjcfdetnt .gt_grand_summary_row {
+#koqsbjaaha .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2239,7 +2239,7 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   padding-right: 5px;
 }
 
-#rsjcfdetnt .gt_first_grand_summary_row {
+#koqsbjaaha .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2249,7 +2249,7 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   border-top-color: #D3D3D3;
 }
 
-#rsjcfdetnt .gt_last_grand_summary_row_top {
+#koqsbjaaha .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2259,11 +2259,11 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   border-bottom-color: #D3D3D3;
 }
 
-#rsjcfdetnt .gt_striped {
+#koqsbjaaha .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#rsjcfdetnt .gt_table_body {
+#koqsbjaaha .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2272,7 +2272,7 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   border-bottom-color: #D3D3D3;
 }
 
-#rsjcfdetnt .gt_footnotes {
+#koqsbjaaha .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2286,7 +2286,7 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   border-right-color: #D3D3D3;
 }
 
-#rsjcfdetnt .gt_footnote {
+#koqsbjaaha .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2295,7 +2295,7 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   padding-right: 5px;
 }
 
-#rsjcfdetnt .gt_sourcenotes {
+#koqsbjaaha .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2309,7 +2309,7 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   border-right-color: #D3D3D3;
 }
 
-#rsjcfdetnt .gt_sourcenote {
+#koqsbjaaha .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2317,72 +2317,72 @@ Table&nbsp;4: Share of the variation in the pay-or-not decision explained by eac
   padding-right: 5px;
 }
 
-#rsjcfdetnt .gt_left {
+#koqsbjaaha .gt_left {
   text-align: left;
 }
 
-#rsjcfdetnt .gt_center {
+#koqsbjaaha .gt_center {
   text-align: center;
 }
 
-#rsjcfdetnt .gt_right {
+#koqsbjaaha .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#rsjcfdetnt .gt_font_normal {
+#koqsbjaaha .gt_font_normal {
   font-weight: normal;
 }
 
-#rsjcfdetnt .gt_font_bold {
+#koqsbjaaha .gt_font_bold {
   font-weight: bold;
 }
 
-#rsjcfdetnt .gt_font_italic {
+#koqsbjaaha .gt_font_italic {
   font-style: italic;
 }
 
-#rsjcfdetnt .gt_super {
+#koqsbjaaha .gt_super {
   font-size: 65%;
 }
 
-#rsjcfdetnt .gt_footnote_marks {
+#koqsbjaaha .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#rsjcfdetnt .gt_asterisk {
+#koqsbjaaha .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#rsjcfdetnt .gt_indent_1 {
+#koqsbjaaha .gt_indent_1 {
   text-indent: 5px;
 }
 
-#rsjcfdetnt .gt_indent_2 {
+#koqsbjaaha .gt_indent_2 {
   text-indent: 10px;
 }
 
-#rsjcfdetnt .gt_indent_3 {
+#koqsbjaaha .gt_indent_3 {
   text-indent: 15px;
 }
 
-#rsjcfdetnt .gt_indent_4 {
+#koqsbjaaha .gt_indent_4 {
   text-indent: 20px;
 }
 
-#rsjcfdetnt .gt_indent_5 {
+#koqsbjaaha .gt_indent_5 {
   text-indent: 25px;
 }
 
-#rsjcfdetnt .katex-display {
+#koqsbjaaha .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#rsjcfdetnt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#koqsbjaaha div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2454,12 +2454,12 @@ Share of variation in the pay decision
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
 <ul>
 <li><strong>Synthetic firm.</strong> Every cost and probability is illustrative; a real decision needs the firm’s own outage cost, restore-test results and leak exposure.</li>
-<li><strong>Posted demand.</strong> The crew names one price. Negotiated discounts exist, so treating the demand as final overstates the cost of paying.</li>
+<li><strong>Posted demand.</strong> The attacker names one price. Negotiated discounts exist, so treating the demand as final overstates the cost of paying.</li>
 <li><strong>No cyber insurance.</strong> Insurance would cover part of the outage and possibly the ransom, which shifts the walk-away point.</li>
-<li><strong>One crew.</strong> The model has a single crew that learns from our history. Several crews, or crews that share intelligence, would change how fast reputation builds.</li>
+<li><strong>One attacker.</strong> The model has a single attacker that learns from our history. Several attackers, or attackers that share intelligence, would change how fast reputation builds.</li>
 <li><strong>Leak cost is fixed.</strong> It does not depend on the number or sensitivity of the records taken.</li>
-<li><strong>The targeting response is uncertain.</strong> The reputation result holds only if crews favor known payers: above about 0.24 for our firm and 0.59 for the fragile firm; see the <a href="./map-reputation.html#the-assumption-everything-rests-on">Decision Map &amp; Reputation</a> page.</li>
-<li><strong>The crew learns about our walk-away point, not our policy.</strong> A firm that never pays looks like one with a low walk-away point, so its demand keeps falling instead of the crew moving on.</li>
+<li><strong>The targeting response is uncertain.</strong> The reputation result holds only if attackers favor known payers: above about 0.24 for our firm and 0.59 for the fragile firm; see the <a href="./map-reputation.html#the-assumption-everything-rests-on">Decision Map &amp; Reputation</a> page.</li>
+<li><strong>The attacker learns about our walk-away point, not our policy.</strong> A firm that never pays looks like one with a low walk-away point, so its demand keeps falling instead of the attacker moving on.</li>
 <li><strong>The staged path needs time.</strong> Restoring first and paying only if backups fail assumes the firm can negotiate while restoring; leak deadlines or rising demands can remove that option.</li>
 <li><strong>Sanctions are a cost, not a bar.</strong> A known sanctions link would rule out payment entirely rather than add a penalty.</li>
 <li><strong>Outage cost is constant per day.</strong> In practice client churn accelerates after the first week, which would make restore time matter even more.</li>
@@ -2485,23 +2485,23 @@ Table&nbsp;5: Checks run by the pipeline on every build.
 </figcaption>
 <div aria-describedby="tbl-diagnostics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="gsbaeswcxh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#gsbaeswcxh table {
+<div id="fdpeqcgdzz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fdpeqcgdzz table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#gsbaeswcxh thead, #gsbaeswcxh tbody, #gsbaeswcxh tfoot, #gsbaeswcxh tr, #gsbaeswcxh td, #gsbaeswcxh th {
+#fdpeqcgdzz thead, #fdpeqcgdzz tbody, #fdpeqcgdzz tfoot, #fdpeqcgdzz tr, #fdpeqcgdzz td, #fdpeqcgdzz th {
   border-style: none;
 }
 
-#gsbaeswcxh p {
+#fdpeqcgdzz p {
   margin: 0;
   padding: 0;
 }
 
-#gsbaeswcxh .gt_table {
+#fdpeqcgdzz .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2527,12 +2527,12 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   border-left-color: #D3D3D3;
 }
 
-#gsbaeswcxh .gt_caption {
+#fdpeqcgdzz .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#gsbaeswcxh .gt_title {
+#fdpeqcgdzz .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2544,7 +2544,7 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   border-bottom-width: 0;
 }
 
-#gsbaeswcxh .gt_subtitle {
+#fdpeqcgdzz .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2556,7 +2556,7 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   border-top-width: 0;
 }
 
-#gsbaeswcxh .gt_heading {
+#fdpeqcgdzz .gt_heading {
   background-color: #FFFFFF;
   text-align: left;
   border-bottom-color: #FFFFFF;
@@ -2568,13 +2568,13 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   border-right-color: #D3D3D3;
 }
 
-#gsbaeswcxh .gt_bottom_border {
+#fdpeqcgdzz .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#gsbaeswcxh .gt_col_headings {
+#fdpeqcgdzz .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2589,7 +2589,7 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   border-right-color: #D3D3D3;
 }
 
-#gsbaeswcxh .gt_col_heading {
+#fdpeqcgdzz .gt_col_heading {
   color: #333333;
   background-color: #F2F2F2;
   font-size: 100%;
@@ -2609,7 +2609,7 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   overflow-x: hidden;
 }
 
-#gsbaeswcxh .gt_column_spanner_outer {
+#fdpeqcgdzz .gt_column_spanner_outer {
   color: #333333;
   background-color: #F2F2F2;
   font-size: 100%;
@@ -2621,15 +2621,15 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   padding-right: 4px;
 }
 
-#gsbaeswcxh .gt_column_spanner_outer:first-child {
+#fdpeqcgdzz .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#gsbaeswcxh .gt_column_spanner_outer:last-child {
+#fdpeqcgdzz .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#gsbaeswcxh .gt_column_spanner {
+#fdpeqcgdzz .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2641,11 +2641,11 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   width: 100%;
 }
 
-#gsbaeswcxh .gt_spanner_row {
+#fdpeqcgdzz .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#gsbaeswcxh .gt_group_heading {
+#fdpeqcgdzz .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2671,7 +2671,7 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   text-align: left;
 }
 
-#gsbaeswcxh .gt_empty_group_heading {
+#fdpeqcgdzz .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2686,15 +2686,15 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   vertical-align: middle;
 }
 
-#gsbaeswcxh .gt_from_md > :first-child {
+#fdpeqcgdzz .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#gsbaeswcxh .gt_from_md > :last-child {
+#fdpeqcgdzz .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#gsbaeswcxh .gt_row {
+#fdpeqcgdzz .gt_row {
   padding-top: 5px;
   padding-bottom: 5px;
   padding-left: 5px;
@@ -2713,7 +2713,7 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   overflow-x: hidden;
 }
 
-#gsbaeswcxh .gt_stub {
+#fdpeqcgdzz .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2726,7 +2726,7 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   padding-right: 5px;
 }
 
-#gsbaeswcxh .gt_stub_row_group {
+#fdpeqcgdzz .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2740,15 +2740,15 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   vertical-align: top;
 }
 
-#gsbaeswcxh .gt_row_group_first td {
+#fdpeqcgdzz .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#gsbaeswcxh .gt_row_group_first th {
+#fdpeqcgdzz .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#gsbaeswcxh .gt_summary_row {
+#fdpeqcgdzz .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2758,16 +2758,16 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   padding-right: 5px;
 }
 
-#gsbaeswcxh .gt_first_summary_row {
+#fdpeqcgdzz .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#gsbaeswcxh .gt_first_summary_row.thick {
+#fdpeqcgdzz .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#gsbaeswcxh .gt_last_summary_row {
+#fdpeqcgdzz .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2777,7 +2777,7 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   border-bottom-color: #D3D3D3;
 }
 
-#gsbaeswcxh .gt_grand_summary_row {
+#fdpeqcgdzz .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2787,7 +2787,7 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   padding-right: 5px;
 }
 
-#gsbaeswcxh .gt_first_grand_summary_row {
+#fdpeqcgdzz .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2797,7 +2797,7 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   border-top-color: #D3D3D3;
 }
 
-#gsbaeswcxh .gt_last_grand_summary_row_top {
+#fdpeqcgdzz .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2807,11 +2807,11 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   border-bottom-color: #D3D3D3;
 }
 
-#gsbaeswcxh .gt_striped {
+#fdpeqcgdzz .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#gsbaeswcxh .gt_table_body {
+#fdpeqcgdzz .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2820,7 +2820,7 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   border-bottom-color: #D3D3D3;
 }
 
-#gsbaeswcxh .gt_footnotes {
+#fdpeqcgdzz .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2834,7 +2834,7 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   border-right-color: #D3D3D3;
 }
 
-#gsbaeswcxh .gt_footnote {
+#fdpeqcgdzz .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2843,7 +2843,7 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   padding-right: 5px;
 }
 
-#gsbaeswcxh .gt_sourcenotes {
+#fdpeqcgdzz .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2857,7 +2857,7 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   border-right-color: #D3D3D3;
 }
 
-#gsbaeswcxh .gt_sourcenote {
+#fdpeqcgdzz .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2865,72 +2865,72 @@ Table&nbsp;5: Checks run by the pipeline on every build.
   padding-right: 5px;
 }
 
-#gsbaeswcxh .gt_left {
+#fdpeqcgdzz .gt_left {
   text-align: left;
 }
 
-#gsbaeswcxh .gt_center {
+#fdpeqcgdzz .gt_center {
   text-align: center;
 }
 
-#gsbaeswcxh .gt_right {
+#fdpeqcgdzz .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#gsbaeswcxh .gt_font_normal {
+#fdpeqcgdzz .gt_font_normal {
   font-weight: normal;
 }
 
-#gsbaeswcxh .gt_font_bold {
+#fdpeqcgdzz .gt_font_bold {
   font-weight: bold;
 }
 
-#gsbaeswcxh .gt_font_italic {
+#fdpeqcgdzz .gt_font_italic {
   font-style: italic;
 }
 
-#gsbaeswcxh .gt_super {
+#fdpeqcgdzz .gt_super {
   font-size: 65%;
 }
 
-#gsbaeswcxh .gt_footnote_marks {
+#fdpeqcgdzz .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#gsbaeswcxh .gt_asterisk {
+#fdpeqcgdzz .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#gsbaeswcxh .gt_indent_1 {
+#fdpeqcgdzz .gt_indent_1 {
   text-indent: 5px;
 }
 
-#gsbaeswcxh .gt_indent_2 {
+#fdpeqcgdzz .gt_indent_2 {
   text-indent: 10px;
 }
 
-#gsbaeswcxh .gt_indent_3 {
+#fdpeqcgdzz .gt_indent_3 {
   text-indent: 15px;
 }
 
-#gsbaeswcxh .gt_indent_4 {
+#fdpeqcgdzz .gt_indent_4 {
   text-indent: 20px;
 }
 
-#gsbaeswcxh .gt_indent_5 {
+#fdpeqcgdzz .gt_indent_5 {
   text-indent: 25px;
 }
 
-#gsbaeswcxh .katex-display {
+#fdpeqcgdzz .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#gsbaeswcxh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#fdpeqcgdzz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3546,7 +3546,7 @@ Table&nbsp;5: Checks run by the pipeline on every build.
 <span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>  <span class="at">eta =</span> <span class="fu">sprintf</span>(<span class="st">"%g (tested %g to %g)"</span>, P<span class="sc">$</span>reputation<span class="sc">$</span>eta_base, <span class="fu">min</span>(ETA_FINE), <span class="fu">max</span>(ETA_FINE)),</span>
 <span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">p0 =</span> <span class="fu">sprintf</span>(<span class="st">"%s a year (%s to %s on the slider)"</span>, <span class="fu">fmt_pct</span>(P<span class="sc">$</span>reputation<span class="sc">$</span>p0_base), <span class="fu">fmt_pct</span>(<span class="fu">min</span>(P0_GRID)), <span class="fu">fmt_pct</span>(<span class="fu">max</span>(P0_GRID))),</span>
 <span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">posted =</span> <span class="st">"One take-it-or-leave-it demand per incident"</span>,</span>
-<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>  <span class="at">crew =</span> <span class="fu">sprintf</span>(<span class="st">"One crew over %d years"</span>, P<span class="sc">$</span>reputation<span class="sc">$</span>years)</span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>  <span class="at">attacker =</span> <span class="fu">sprintf</span>(<span class="st">"One attacker over %d years"</span>, P<span class="sc">$</span>reputation<span class="sc">$</span>years)</span>
 <span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a>readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="fu">file.path</span>(PROJECT_ROOT, <span class="st">"data"</span>, <span class="st">"assumptions_register.csv"</span>), <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
 <span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">value =</span> values[param]) <span class="sc">|&gt;</span></span>
@@ -3583,7 +3583,7 @@ Table&nbsp;5: Checks run by the pipeline on every build.
 <span id="cb6-81"><a href="#cb6-81" aria-hidden="true" tabindex="-1"></a>::: {.reader-note}</span>
 <span id="cb6-82"><a href="#cb6-82" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row moves one input from a low value to a high value: the points below which 10% and 90% of its range fall. Everything else stays at base. The next two columns give the walk-away point at each end, and the swing is the gap between them. Rows are sorted with the biggest swing at the top.</span>
 <span id="cb6-83"><a href="#cb6-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-84"><a href="#cb6-84" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** Restore time moves the walk-away point by <span class="in">`r fmt_m(sens$oat$swing[1], 2)`</span>, more than any other input, followed by backup credibility at <span class="in">`r fmt_m(sens$oat$swing[sens$oat$input == "b"], 2)`</span>. Better information on both, for example from a full restore test, is the most valuable input the board can buy. <span class="in">`r oat3$label`</span>, which the crew's tooling sets, is the third-largest swing: even after paying, the platform stays down for about <span class="in">`r BASE$d_pay + BASE$T_d`</span> days at base.</span>
+<span id="cb6-84"><a href="#cb6-84" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** Restore time moves the walk-away point by <span class="in">`r fmt_m(sens$oat$swing[1], 2)`</span>, more than any other input, followed by backup credibility at <span class="in">`r fmt_m(sens$oat$swing[sens$oat$input == "b"], 2)`</span>. Better information on both, for example from a full restore test, is the most valuable input the board can buy. <span class="in">`r oat3$label`</span>, which the attacker's tooling sets, is the third-largest swing: even after paying, the platform stays down for about <span class="in">`r BASE$d_pay + BASE$T_d`</span> days at base.</span>
 <span id="cb6-85"><a href="#cb6-85" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb6-86"><a href="#cb6-86" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-89"><a href="#cb6-89" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
@@ -3634,12 +3634,12 @@ Table&nbsp;5: Checks run by the pipeline on every build.
 <span id="cb6-136"><a href="#cb6-136" aria-hidden="true" tabindex="-1"></a><span class="fu">## Limitations</span></span>
 <span id="cb6-137"><a href="#cb6-137" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-138"><a href="#cb6-138" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Synthetic firm.** Every cost and probability is illustrative; a real decision needs the firm's own outage cost, restore-test results and leak exposure.</span>
-<span id="cb6-139"><a href="#cb6-139" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Posted demand.** The crew names one price. Negotiated discounts exist, so treating the demand as final overstates the cost of paying.</span>
+<span id="cb6-139"><a href="#cb6-139" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Posted demand.** The attacker names one price. Negotiated discounts exist, so treating the demand as final overstates the cost of paying.</span>
 <span id="cb6-140"><a href="#cb6-140" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**No cyber insurance.** Insurance would cover part of the outage and possibly the ransom, which shifts the walk-away point.</span>
-<span id="cb6-141"><a href="#cb6-141" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**One crew.** The model has a single crew that learns from our history. Several crews, or crews that share intelligence, would change how fast reputation builds.</span>
+<span id="cb6-141"><a href="#cb6-141" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**One attacker.** The model has a single attacker that learns from our history. Several attackers, or attackers that share intelligence, would change how fast reputation builds.</span>
 <span id="cb6-142"><a href="#cb6-142" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Leak cost is fixed.** It does not depend on the number or sensitivity of the records taken.</span>
-<span id="cb6-143"><a href="#cb6-143" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The targeting response is uncertain.** The reputation result holds only if crews favor known payers: above about <span class="in">`r fmt_num(be_of("typical"), 2)`</span> for our firm and <span class="in">`r fmt_num(be_of("fragile"), 2)`</span> for the fragile firm; see the <span class="co">[</span><span class="ot">Decision Map &amp; Reputation</span><span class="co">](map-reputation.qmd#the-assumption-everything-rests-on)</span> page.</span>
-<span id="cb6-144"><a href="#cb6-144" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The crew learns about our walk-away point, not our policy.** A firm that never pays looks like one with a low walk-away point, so its demand keeps falling instead of the crew moving on.</span>
+<span id="cb6-143"><a href="#cb6-143" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The targeting response is uncertain.** The reputation result holds only if attackers favor known payers: above about <span class="in">`r fmt_num(be_of("typical"), 2)`</span> for our firm and <span class="in">`r fmt_num(be_of("fragile"), 2)`</span> for the fragile firm; see the <span class="co">[</span><span class="ot">Decision Map &amp; Reputation</span><span class="co">](map-reputation.qmd#the-assumption-everything-rests-on)</span> page.</span>
+<span id="cb6-144"><a href="#cb6-144" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The attacker learns about our walk-away point, not our policy.** A firm that never pays looks like one with a low walk-away point, so its demand keeps falling instead of the attacker moving on.</span>
 <span id="cb6-145"><a href="#cb6-145" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The staged path needs time.** Restoring first and paying only if backups fail assumes the firm can negotiate while restoring; leak deadlines or rising demands can remove that option.</span>
 <span id="cb6-146"><a href="#cb6-146" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Sanctions are a cost, not a bar.** A known sanctions link would rule out payment entirely rather than add a penalty.</span>
 <span id="cb6-147"><a href="#cb6-147" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Outage cost is constant per day.** In practice client churn accelerates after the first week, which would make restore time matter even more.</span>

@@ -1,6 +1,6 @@
-# 10-year repeated game. Each year the crew attacks with probability
+# 10-year repeated game. Each year the attacker strikes with probability
 #   p_t = min(p_cap, p0 * (EV_t / EV_0)^eta),
-# where EV_t is the crew's expected take at its current belief. When attacked, the firm's
+# where EV_t is the attacker's expected take at its current belief. When attacked, the firm's
 # walk-away point for that incident is R*_t = R* x exp(sd_inc * z) (never positive if R* <= 0).
 # Rational firms pay when D <= R*_t; never-pay firms always refuse; deviate-once firms pay at the
 # first incident if D <= R*_t and refuse every incident after it.

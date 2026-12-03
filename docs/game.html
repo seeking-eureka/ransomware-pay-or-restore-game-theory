@@ -199,7 +199,7 @@ window.Quarto = {
   <li><a href="#the-setup" id="toc-the-setup" class="nav-link active" data-scroll-target="#the-setup">The setup</a></li>
   <li><a href="#three-paths" id="toc-three-paths" class="nav-link" data-scroll-target="#three-paths">Three paths</a></li>
   <li><a href="#the-inputs" id="toc-the-inputs" class="nav-link" data-scroll-target="#the-inputs">The inputs</a></li>
-  <li><a href="#what-the-crew-knows" id="toc-what-the-crew-knows" class="nav-link" data-scroll-target="#what-the-crew-knows">What the crew knows</a></li>
+  <li><a href="#what-the-attacker-knows" id="toc-what-the-attacker-knows" class="nav-link" data-scroll-target="#what-the-attacker-knows">What the attacker knows</a></li>
   <li><a href="#what-moves-the-decision" id="toc-what-moves-the-decision" class="nav-link" data-scroll-target="#what-moves-the-decision">What moves the decision</a></li>
   <li><a href="#the-regulatory-clock" id="toc-the-regulatory-clock" class="nav-link" data-scroll-target="#the-regulatory-clock">The regulatory clock</a></li>
   </ul>
@@ -231,8 +231,8 @@ window.Quarto = {
 <p><em>All money is in $M and all values are illustrative. The firm is synthetic.</em></p>
 <section id="the-setup" class="level2">
 <h2 class="anchored" data-anchor-id="the-setup">The setup</h2>
-<p>A ransomware crew has encrypted the production platform of a 500-person fintech software firm and copied its client data. The crew posts a single demand. The firm can pay the demand, refuse and restore from backups, or combine the two: start restoring at once and pay only if the backups fail. The firm is a privately held company licensed by New York’s Department of Financial Services (NYDFS), and several of its clients are listed companies.</p>
-<p>Each side knows different things. The firm knows its own restore time and how much it trusts its backups. The crew doesn’t; it can only guess from what it has seen of firms like ours. The crew wants the largest payment it can get, and the firm wants the cheaper path.</p>
+<p>A ransomware group (the attacker) has encrypted the production platform of a 500-person fintech software firm and copied its client data. The attacker posts a single demand. The firm can pay the demand, refuse and restore from backups, or combine the two: start restoring at once and pay only if the backups fail. The firm is a privately held company licensed by New York’s Department of Financial Services (NYDFS), and several of its clients are listed companies.</p>
+<p>Each side knows different things. The firm knows its own restore time and how much it trusts its backups. The attacker doesn’t; it can only guess from what it has seen of firms like ours. The attacker wants the largest payment it can get, and the firm wants the cheaper path.</p>
 <p>The data theft is treated separately from the encryption, because paying does not reliably buy silence. Coveware puts it bluntly: “threat actors’ promises to delete stolen data cannot be verified” (<a href="https://coveware.com/2026/10/the-silent-ransom-group-leak-shows-why-paying-for-silence-fails/">Coveware, October 2026</a>). Whichever path we choose, some chance of a public leak remains.</p>
 </section>
 <section id="three-paths" class="level2">
@@ -317,23 +317,23 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
 </figcaption>
 <div aria-describedby="tbl-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="hiagnrcblq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#hiagnrcblq table {
+<div id="tvzsuhoifn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tvzsuhoifn table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#hiagnrcblq thead, #hiagnrcblq tbody, #hiagnrcblq tfoot, #hiagnrcblq tr, #hiagnrcblq td, #hiagnrcblq th {
+#tvzsuhoifn thead, #tvzsuhoifn tbody, #tvzsuhoifn tfoot, #tvzsuhoifn tr, #tvzsuhoifn td, #tvzsuhoifn th {
   border-style: none;
 }
 
-#hiagnrcblq p {
+#tvzsuhoifn p {
   margin: 0;
   padding: 0;
 }
 
-#hiagnrcblq .gt_table {
+#tvzsuhoifn .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -359,12 +359,12 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   border-left-color: #D3D3D3;
 }
 
-#hiagnrcblq .gt_caption {
+#tvzsuhoifn .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#hiagnrcblq .gt_title {
+#tvzsuhoifn .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -376,7 +376,7 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   border-bottom-width: 0;
 }
 
-#hiagnrcblq .gt_subtitle {
+#tvzsuhoifn .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -388,7 +388,7 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   border-top-width: 0;
 }
 
-#hiagnrcblq .gt_heading {
+#tvzsuhoifn .gt_heading {
   background-color: #FFFFFF;
   text-align: left;
   border-bottom-color: #FFFFFF;
@@ -400,13 +400,13 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   border-right-color: #D3D3D3;
 }
 
-#hiagnrcblq .gt_bottom_border {
+#tvzsuhoifn .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#hiagnrcblq .gt_col_headings {
+#tvzsuhoifn .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -421,7 +421,7 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   border-right-color: #D3D3D3;
 }
 
-#hiagnrcblq .gt_col_heading {
+#tvzsuhoifn .gt_col_heading {
   color: #333333;
   background-color: #F2F2F2;
   font-size: 100%;
@@ -441,7 +441,7 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   overflow-x: hidden;
 }
 
-#hiagnrcblq .gt_column_spanner_outer {
+#tvzsuhoifn .gt_column_spanner_outer {
   color: #333333;
   background-color: #F2F2F2;
   font-size: 100%;
@@ -453,15 +453,15 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   padding-right: 4px;
 }
 
-#hiagnrcblq .gt_column_spanner_outer:first-child {
+#tvzsuhoifn .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#hiagnrcblq .gt_column_spanner_outer:last-child {
+#tvzsuhoifn .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#hiagnrcblq .gt_column_spanner {
+#tvzsuhoifn .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -473,11 +473,11 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   width: 100%;
 }
 
-#hiagnrcblq .gt_spanner_row {
+#tvzsuhoifn .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#hiagnrcblq .gt_group_heading {
+#tvzsuhoifn .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -503,7 +503,7 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   text-align: left;
 }
 
-#hiagnrcblq .gt_empty_group_heading {
+#tvzsuhoifn .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -518,15 +518,15 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   vertical-align: middle;
 }
 
-#hiagnrcblq .gt_from_md > :first-child {
+#tvzsuhoifn .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#hiagnrcblq .gt_from_md > :last-child {
+#tvzsuhoifn .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#hiagnrcblq .gt_row {
+#tvzsuhoifn .gt_row {
   padding-top: 5px;
   padding-bottom: 5px;
   padding-left: 5px;
@@ -545,7 +545,7 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   overflow-x: hidden;
 }
 
-#hiagnrcblq .gt_stub {
+#tvzsuhoifn .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -558,7 +558,7 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   padding-right: 5px;
 }
 
-#hiagnrcblq .gt_stub_row_group {
+#tvzsuhoifn .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -572,15 +572,15 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   vertical-align: top;
 }
 
-#hiagnrcblq .gt_row_group_first td {
+#tvzsuhoifn .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#hiagnrcblq .gt_row_group_first th {
+#tvzsuhoifn .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#hiagnrcblq .gt_summary_row {
+#tvzsuhoifn .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -590,16 +590,16 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   padding-right: 5px;
 }
 
-#hiagnrcblq .gt_first_summary_row {
+#tvzsuhoifn .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#hiagnrcblq .gt_first_summary_row.thick {
+#tvzsuhoifn .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#hiagnrcblq .gt_last_summary_row {
+#tvzsuhoifn .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -609,7 +609,7 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   border-bottom-color: #D3D3D3;
 }
 
-#hiagnrcblq .gt_grand_summary_row {
+#tvzsuhoifn .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -619,7 +619,7 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   padding-right: 5px;
 }
 
-#hiagnrcblq .gt_first_grand_summary_row {
+#tvzsuhoifn .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -629,7 +629,7 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   border-top-color: #D3D3D3;
 }
 
-#hiagnrcblq .gt_last_grand_summary_row_top {
+#tvzsuhoifn .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -639,11 +639,11 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   border-bottom-color: #D3D3D3;
 }
 
-#hiagnrcblq .gt_striped {
+#tvzsuhoifn .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#hiagnrcblq .gt_table_body {
+#tvzsuhoifn .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -652,7 +652,7 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   border-bottom-color: #D3D3D3;
 }
 
-#hiagnrcblq .gt_footnotes {
+#tvzsuhoifn .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -666,7 +666,7 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   border-right-color: #D3D3D3;
 }
 
-#hiagnrcblq .gt_footnote {
+#tvzsuhoifn .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -675,7 +675,7 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   padding-right: 5px;
 }
 
-#hiagnrcblq .gt_sourcenotes {
+#tvzsuhoifn .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -689,7 +689,7 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   border-right-color: #D3D3D3;
 }
 
-#hiagnrcblq .gt_sourcenote {
+#tvzsuhoifn .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -697,72 +697,72 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
   padding-right: 5px;
 }
 
-#hiagnrcblq .gt_left {
+#tvzsuhoifn .gt_left {
   text-align: left;
 }
 
-#hiagnrcblq .gt_center {
+#tvzsuhoifn .gt_center {
   text-align: center;
 }
 
-#hiagnrcblq .gt_right {
+#tvzsuhoifn .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#hiagnrcblq .gt_font_normal {
+#tvzsuhoifn .gt_font_normal {
   font-weight: normal;
 }
 
-#hiagnrcblq .gt_font_bold {
+#tvzsuhoifn .gt_font_bold {
   font-weight: bold;
 }
 
-#hiagnrcblq .gt_font_italic {
+#tvzsuhoifn .gt_font_italic {
   font-style: italic;
 }
 
-#hiagnrcblq .gt_super {
+#tvzsuhoifn .gt_super {
   font-size: 65%;
 }
 
-#hiagnrcblq .gt_footnote_marks {
+#tvzsuhoifn .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#hiagnrcblq .gt_asterisk {
+#tvzsuhoifn .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#hiagnrcblq .gt_indent_1 {
+#tvzsuhoifn .gt_indent_1 {
   text-indent: 5px;
 }
 
-#hiagnrcblq .gt_indent_2 {
+#tvzsuhoifn .gt_indent_2 {
   text-indent: 10px;
 }
 
-#hiagnrcblq .gt_indent_3 {
+#tvzsuhoifn .gt_indent_3 {
   text-indent: 15px;
 }
 
-#hiagnrcblq .gt_indent_4 {
+#tvzsuhoifn .gt_indent_4 {
   text-indent: 20px;
 }
 
-#hiagnrcblq .gt_indent_5 {
+#tvzsuhoifn .gt_indent_5 {
   text-indent: 25px;
 }
 
-#hiagnrcblq .katex-display {
+#tvzsuhoifn .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#hiagnrcblq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#tvzsuhoifn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -813,7 +813,7 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="label">q</td>
-<td class="gt_row gt_left" headers="meaning">Probability the crew's decryptor works</td>
+<td class="gt_row gt_left" headers="meaning">Probability the attacker's decryptor works</td>
 <td class="gt_row gt_left" headers="unit">probability</td>
 <td class="gt_row gt_right" headers="base">0.85</td>
 <td class="gt_row gt_left" headers="range">Beta(17, 3), mean 0.85</td>
@@ -925,10 +925,10 @@ Table&nbsp;1: Model inputs: base values and the ranges used in the Monte Carlo.
 </div>
 </div>
 </section>
-<section id="what-the-crew-knows" class="level2">
-<h2 class="anchored" data-anchor-id="what-the-crew-knows">What the crew knows</h2>
-<p>The crew doesn’t know our walk-away point, so it sets its demand from what it believes about firms like ours, mainly how long they take to restore. It picks the demand that maximizes its expected take: a higher demand earns more when paid but is refused more often. With the belief used here, its opening demand is $2.53M. We set the crew’s starting belief as a firm assumption at the high end of published figures: the median demand across all victims was $1.32M (<a href="https://assets.sophos.com/X24WTUEQ/at/9brgj5n44hqvgsp5f5bqcps/sophos-state-of-ransomware-2025.pdf">Sophos, State of Ransomware 2025</a>), and Coveware’s median payment in Q3 2026 was $400K (<a href="https://coveware.com/2026/10/the-silent-ransom-group-leak-shows-why-paying-for-silence-fails/">Coveware, October 2026</a>).</p>
-<p>The demand reflects what the crew believes about our restore time, not what our data is worth. Visible resilience lowers the opening number.</p>
+<section id="what-the-attacker-knows" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-attacker-knows">What the attacker knows</h2>
+<p>The attacker doesn’t know our walk-away point, so it sets its demand from what it believes about firms like ours, mainly how long they take to restore. It picks the demand that maximizes its expected take: a higher demand earns more when paid but is refused more often. With the belief used here, its opening demand is $2.53M. We set the attacker’s starting belief as a firm assumption at the high end of published figures: the median demand across all victims was $1.32M (<a href="https://assets.sophos.com/X24WTUEQ/at/9brgj5n44hqvgsp5f5bqcps/sophos-state-of-ransomware-2025.pdf">Sophos, State of Ransomware 2025</a>), and Coveware’s median payment in Q3 2026 was $400K (<a href="https://coveware.com/2026/10/the-silent-ransom-group-leak-shows-why-paying-for-silence-fails/">Coveware, October 2026</a>).</p>
+<p>The demand reflects what the attacker believes about our restore time, not what our data is worth. Visible resilience lowers the opening number.</p>
 </section>
 <section id="what-moves-the-decision" class="level2">
 <h2 class="anchored" data-anchor-id="what-moves-the-decision">What moves the decision</h2>
@@ -1475,9 +1475,9 @@ Figure&nbsp;2: Share of the variation in the walk-away point, and in the pay-or-
 <span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## The setup</span></span>
 <span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>A ransomware crew has encrypted the production platform of a 500-person fintech software firm and copied its client data. The crew posts a single demand. The firm can pay the demand, refuse and restore from backups, or combine the two: start restoring at once and pay only if the backups fail. The firm is a privately held company licensed by New York's Department of Financial Services (NYDFS), and several of its clients are listed companies.</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>A ransomware group (the attacker) has encrypted the production platform of a 500-person fintech software firm and copied its client data. The attacker posts a single demand. The firm can pay the demand, refuse and restore from backups, or combine the two: start restoring at once and pay only if the backups fail. The firm is a privately held company licensed by New York's Department of Financial Services (NYDFS), and several of its clients are listed companies.</span>
 <span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>Each side knows different things. The firm knows its own restore time and how much it trusts its backups. The crew doesn't; it can only guess from what it has seen of firms like ours. The crew wants the largest payment it can get, and the firm wants the cheaper path.</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>Each side knows different things. The firm knows its own restore time and how much it trusts its backups. The attacker doesn't; it can only guess from what it has seen of firms like ours. The attacker wants the largest payment it can get, and the firm wants the cheaper path.</span>
 <span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>The data theft is treated separately from the encryption, because paying does not reliably buy silence. Coveware puts it bluntly: "threat actors' promises to delete stolen data cannot be verified" (<span class="co">[</span><span class="ot">Coveware, October 2026</span><span class="co">](https://coveware.com/2026/10/the-silent-ransom-group-leak-shows-why-paying-for-silence-fails/)</span>). Whichever path we choose, some chance of a public leak remains.</span>
 <span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
@@ -1574,11 +1574,11 @@ Figure&nbsp;2: Share of the variation in the walk-away point, and in the pay-or-
 <span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a>The demand $D$ does not appear in $R^*$; it only decides which side of the line we fall on. $R^*$ rises in a straight line with restore time, with slope $c\,q\,b/(1+s\kappa)$. If $R^* \le 0$, paying is never worth it.</span>
 <span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a><span class="fu">## What the crew knows</span></span>
+<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a><span class="fu">## What the attacker knows</span></span>
 <span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a>The crew doesn't know our walk-away point, so it sets its demand from what it believes about firms like ours, mainly how long they take to restore. It picks the demand that maximizes its expected take: a higher demand earns more when paid but is refused more often. With the belief used here, its opening demand is <span class="in">`r fmt_m(rep$opening, 2)`</span>. We set the crew's starting belief as a firm assumption at the high end of published figures: the median demand across all victims was $1.32M (<span class="co">[</span><span class="ot">Sophos, State of Ransomware 2025</span><span class="co">](https://assets.sophos.com/X24WTUEQ/at/9brgj5n44hqvgsp5f5bqcps/sophos-state-of-ransomware-2025.pdf)</span>), and Coveware's median payment in Q3 2026 was $400K (<span class="co">[</span><span class="ot">Coveware, October 2026</span><span class="co">](https://coveware.com/2026/10/the-silent-ransom-group-leak-shows-why-paying-for-silence-fails/)</span>).</span>
+<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a>The attacker doesn't know our walk-away point, so it sets its demand from what it believes about firms like ours, mainly how long they take to restore. It picks the demand that maximizes its expected take: a higher demand earns more when paid but is refused more often. With the belief used here, its opening demand is <span class="in">`r fmt_m(rep$opening, 2)`</span>. We set the attacker's starting belief as a firm assumption at the high end of published figures: the median demand across all victims was $1.32M (<span class="co">[</span><span class="ot">Sophos, State of Ransomware 2025</span><span class="co">](https://assets.sophos.com/X24WTUEQ/at/9brgj5n44hqvgsp5f5bqcps/sophos-state-of-ransomware-2025.pdf)</span>), and Coveware's median payment in Q3 2026 was $400K (<span class="co">[</span><span class="ot">Coveware, October 2026</span><span class="co">](https://coveware.com/2026/10/the-silent-ransom-group-leak-shows-why-paying-for-silence-fails/)</span>).</span>
 <span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a>The demand reflects what the crew believes about our restore time, not what our data is worth. Visible resilience lowers the opening number.</span>
+<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a>The demand reflects what the attacker believes about our restore time, not what our data is worth. Visible resilience lowers the opening number.</span>
 <span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a><span class="fu">## What moves the decision</span></span>
 <span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a></span>

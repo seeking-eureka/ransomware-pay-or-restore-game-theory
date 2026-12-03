@@ -45,8 +45,8 @@ test_that("triangular sampler has the right mean", {
   expect_equal(mean(x), (3 + 10 + 30) / 3, tolerance = 0.01)
 })
 
-test_that("crew's opening demand is about $2.5M and beliefs stay normalized", {
-  b0 <- crew_prior()
+test_that("attacker's opening demand is about $2.5M and beliefs stay normalized", {
+  b0 <- attacker_prior()
   expect_equal(sum(b0$w), 1, tolerance = 1e-12)
   expect_equal(best_demand(b0)$D, 2.52, tolerance = 0.01, scale = 1)
   b1 <- update_belief(b0, best_demand(b0)$D, paid = FALSE)
