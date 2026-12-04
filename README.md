@@ -1,6 +1,6 @@
 # When Is a Ransom Worth Paying? A Game-Theory Guide for the Board
 
-A 500-person fintech firm (the same firm as the Defender–Attacker study) is hit by ransomware: its platform is encrypted and client data copied. Should it pay or restore from backups, and how should the board decide before it happens? The site derives the firm's **walk-away point** (the largest ransom worth paying), shows that restore time drives it far more than the size of the demand, and simulates a 10-year repeated game in which the attacker learns from each payment or refusal.
+A 500-person fintech firm (the same firm as the Defender–Attacker study) is hit by ransomware: its platform is encrypted and client data copied. Should it pay or restore from backups, and how should the board decide before it happens? The project derives the firm's **walk-away point** (the largest ransom worth paying), shows that restore time drives it far more than the size of the demand, and simulates a 10-year repeated game in which the attacker learns from each payment or refusal.
 
 All values are synthetic and illustrative. Not legal, investment or security advice.
 
@@ -60,8 +60,6 @@ To view the site locally, run `quarto preview`. The sliders need a web server, s
 
 ## Decisions and deviations from the outline
 
-- **Five pages, not four.** Reproducibility is a separate page (house convention); session info and rebuild steps moved there from Governance.
-- **Reader notes.** Every table and plot has "How to read" and "What it tells you" paragraphs (`.reader-note` divs, about 75 words each). They are excluded from the 3,000-word prose cap. The outline's short context notes are `.side-note` divs and count toward the cap.
 - **Code visibility.** Code is shown folded (house default), not hidden.
 - **Diagnostic 1 (closed form vs simulation).** The outline's rule, gap within 0.5% of (1+sκ)(R* − D) = −$0.125M, is below Monte Carlo noise at any feasible draw count. The check instead requires each path's simulated mean cost to be within 0.5% of its closed form (2 million event draws, common random numbers), and the gap to be within 3 standard errors.
 - **Diagnostic 5 (attack-rate grid).** Replaced the "≈ 10 × p₀ within 10%" rule, which the outline's own prototype numbers fail: year-1 attack probability equals p₀; never-pay attacks ≤ 10 × p₀ (plus 3 standard errors); cost and attacks rise with p₀.
